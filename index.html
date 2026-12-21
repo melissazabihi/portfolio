@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melissa Zabihi</title>
+<meta name="description" content="Melissa Zabihi, art director och fotograf.">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/rot1.jpg">
+<script src="https://cdn.tailwindcss.com" defer></script>
+<script>document.documentElement.classList.add("is-loading");</script>
+<style>
+  @font-face { font-family: Inter; font-style: normal; font-weight: 400 700; font-display: block; src: url(assets/fonts/inter-latin.woff2) format("woff2"); }
+
+  /* Base styles, the same as Tailwind's. They must be here: Tailwind's script adds its own only after
+     the page is visible, which made the menu flicker on every load. */
+  *, ::before, ::after { box-sizing: border-box; border: 0 solid #e5e7eb; }
+  html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+  body, h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+  a { color: inherit; text-decoration: inherit; }
+  img, video { display: block; vertical-align: middle; max-width: 100%; height: auto; }
+  [hidden] { display: none; }
+  .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+  .is-loading body { visibility: hidden; }
+
+  /* --u is one Figma pixel. The 1440x800 Figma frame scales with the window's width AND height,
+     so landing and about fit without scrolling. Ad-cases is taller and scrolls, as in Figma. */
+  :root { --u: min(100vw / 1440, 100svh / 800); --spring: cubic-bezier(.34, 1.4, .64, 1); }
+
+  body { font-family: Inter, Arial, sans-serif; background: #fff; color: #000; }
+  .page[hidden] { display: none; }
+  .page:focus { outline: none; }
+
+  /* Type, from the Figma notes: menu -10%, titles and body -5% */
+  .menu a { font-weight: 600; letter-spacing: -.1em; line-height: 1.21; white-space: nowrap; }
+  .body-text { letter-spacing: -.05em; line-height: 1.21; }
+
+  /* Interactive states */
+  .menu a, .logo-link { transition: opacity .2s ease-out; }
+  .menu a:hover, .logo-link:hover { opacity: .55; }
+  .menu a:active, .logo-link:active { opacity: .35; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+
+  /* ---------- Landing ---------- */
+  .landing { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; background: #000; color: #fff; }
+  .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease-in-out; }
+  .slide.is-active { opacity: 1; }
+  /* Tall screens (phones): fill the screen, centred on the same part of the photo as in Figma */
+  .slide-1 { object-position: 50% 61%; }
+  .slide-2 { object-position: 50% 63.2%; }
+  .slide-3 { object-position: 50% 25.3%; }
+  .slide-4 { object-position: 36% 50%; }
+  .landing-lockup { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .landing-logo { width: 92vw; height: auto; }
+  .landing .menu { display: flex; gap: 5vw; margin-top: 10px; }
+  .landing .menu a { font-size: clamp(17px, 5vw, 26px); }
+
+  /* ---------- Header ---------- */
+  .site-header { border-bottom: 1px solid #000; padding: 1.8svh 20px 1.4svh; }
+  .site-header img { width: min(60vw, 34svh, 420px); height: auto; display: block; }
+  .site-header .logo-link { display: inline-block; }
+  .site-header .menu { display: flex; justify-content: space-between; max-width: 560px; margin-top: 1.2svh; }
+  .site-header .menu a { font-size: clamp(15px, 5.2vw, 32px); }
+
+  /* ---------- Ad-cases: always the 2x2 grid ---------- */
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5svh 5vw; padding: 4svh 20px 2svh; }
+  .case { display: block; min-width: 0; }
+  .case img { display: block; width: 100%; aspect-ratio: 541 / 381; object-fit: cover; transition: transform .35s var(--spring); }
+  .case span { display: block; margin-top: 6px; font-weight: 500; font-size: clamp(13px, 3.4vw, 22px); letter-spacing: -.05em; line-height: 1.21; }
+  .case:hover img { transform: scale(1.015); }
+  .case:active img { transform: scale(.99); }
+  .case--shadow img { box-shadow: 0 4px 4px rgba(0, 0, 0, .23); }
+
+  /* ---------- About ---------- */
+  .about { display: grid; grid-template: "photos title" auto "copy copy" auto / auto 1fr; column-gap: 5vw; row-gap: 2svh; align-items: center; padding: 2svh 20px 1.5svh; }
+  .photos { grid-area: photos; position: relative; height: 21svh; aspect-ratio: 427 / 465; }
+  .photos img { position: absolute; border: 1px solid #000; object-fit: cover; }
+  .photo-skate { left: 0; top: 0; width: 47.8%; height: 52.3%; }
+  .photo-portrait { right: 0; bottom: 0; width: 56.7%; height: 52%; }
+  .about-title { grid-area: title; }
+  .about-title img { width: min(100%, 369px); height: auto; transform: rotate(-6.32deg); }
+  .about-copy { grid-area: copy; font-size: clamp(11.5px, min(3.4vw, 1.85svh), 20px); }
+  .about-copy p + p { margin-top: 1.21em; }
+
+  /* ---------- Desktop and landscape: Figma proportions ---------- */
+  @media (min-width: 900px), (min-aspect-ratio: 1 / 1) {
+    .landing { min-height: 0; }
+    .landing-logo { width: calc(1129 * var(--u)); }
+    .landing .menu { gap: 0; margin-top: calc(6 * var(--u)); }
+    .landing .menu a { font-size: calc(32 * var(--u)); }
+    .landing .menu a + a { margin-left: calc(72 * var(--u)); }
+    .slide-4 { object-position: 0 50%; }
+
+    .site-header { height: calc(129 * var(--u)); padding: 0 calc(100vw * 69 / 1440) 0 calc(100vw * 57 / 1440); }
+    .site-header .inner { display: flex; justify-content: space-between; align-items: flex-start; }
+    .site-header .logo-link { margin-top: calc(28 * var(--u)); }
+    .site-header img { width: calc(391 * var(--u)); height: calc(78 * var(--u)); }
+    .site-header .menu { margin: calc(53 * var(--u)) 0 0; max-width: none; gap: calc(41 * var(--u)); }
+    .site-header .menu a { font-size: calc(36 * var(--u)); }
+
+    .cases { grid-template-columns: repeat(2, calc(435 * var(--u))); justify-content: center;
+             gap: calc(42 * var(--u)) calc(120 * var(--u)); padding: calc(105 * var(--u)) 0 calc(10 * var(--u)); }
+    .case img { aspect-ratio: 435 / 307; }
+    .case span { font-size: max(calc(24 * var(--u)), min(13px, 3svh)); margin-top: calc(6 * var(--u)); }
+
+    .about { grid-template: "photos title" auto "photos copy" 1fr / auto minmax(0, 47em); justify-content: center; align-items: start; gap: 0 calc(115 * var(--u));
+             font-size: max(calc(15 * var(--u)), min(12px, 2.9svh)); padding: calc(101 * var(--u)) calc(13 * var(--u)) 0 calc(69 * var(--u)); }
+    .photos { width: calc(427 * var(--u)); height: auto; aspect-ratio: 427 / 442; }
+    .photo-skate { height: 55%; }
+    .photo-portrait { height: 54.75%; }
+    .about-title { height: calc(121.5 * var(--u)); padding: calc(8.7 * var(--u)) 0 0 calc(4 * var(--u)); }
+    .about-title img { width: calc(327 * var(--u)); max-width: none; }
+    .about-copy { font-size: inherit; }
+  }
+
+  /* ---------- Case pages: one column on phones, Figma proportions from 900px ---------- */
+  .case-page { padding: 32px 20px 64px; --gap: 48px; }
+  .case-page > * + * { margin-top: var(--gap); }
+  .case-page h1 { font-weight: 600; font-size: clamp(34px, 10vw, 56px); letter-spacing: -.05em; line-height: 1.1; }
+  .case-page h2 { font-weight: 600; font-size: 20px; letter-spacing: -.05em; line-height: 1.21; }
+  .case-page p { font-size: 15px; letter-spacing: -.03em; line-height: 1.35; }
+  .case-page h2 + p { margin-top: 8px; }
+  .case-page p + p { margin-top: 1em; }
+  .case-page img, .case-page video { display: block; width: 100%; height: auto; }
+  .case-page video { background: #000; }
+  .case-page video:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+  .case-credits { margin-top: 14px; }
+  .case-facts { display: grid; gap: 24px; margin-top: 28px; }
+  .case-empty { display: grid; place-items: center; background: #d9d9d9; font-weight: 600; font-size: 15px; letter-spacing: -.05em; text-align: center; padding: 12px; }
+  .is-wide { aspect-ratio: 913 / 518; }
+  .is-tall { aspect-ratio: 427 / 634; }
+  .is-low { aspect-ratio: 427 / 317; }
+  .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .case-row { display: grid; gap: 24px; }
+  .case-page .crop-gerilla { aspect-ratio: 410 / 525; object-fit: cover; }
+  .case-page .crop-poster { aspect-ratio: 535 / 596; object-fit: cover; }
+  .case-page .crop-event { aspect-ratio: 432 / 610; object-fit: cover; object-position: top; }
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .manus { font-family: "Courier New", Courier, monospace; text-align: center; }
+  .case-page .manus h2 { font-family: inherit; font-weight: 400; font-size: 17px; margin-bottom: 32px; }
+  .case-page .manus p { font-size: 14px; letter-spacing: -.04em; line-height: 1.25; }
+  .center { text-align: center; }
+
+  @media (min-width: 900px) {
+    /* --c is one Figma pixel, by width only, because these pages scroll */
+    .case-page { --c: min(100vw / 1440, 1.25px); --gap: calc(115 * var(--c)); width: calc(1074 * var(--c)); margin: 0 auto; padding: calc(70 * var(--c)) 0 calc(140 * var(--c)); }
+    .case-page h1 { font-size: calc(90 * var(--c)); line-height: 1.05; max-width: 11.1em; }
+    .case-page h2 { font-size: calc(23 * var(--c)); }
+    .case-page p { font-size: max(12px, calc(14 * var(--c))); line-height: 1.21; letter-spacing: -.05em; }
+    .case-credits { margin-top: calc(14 * var(--c)); max-width: calc(600 * var(--c)); }
+    .case-facts { grid-template-columns: repeat(3, 1fr); gap: calc(32 * var(--c)) calc(57 * var(--c)); margin-top: calc(28 * var(--c)); }
+    .case-mid { width: calc(913 * var(--c)); margin-left: auto; margin-right: auto; }
+    .case-grid { gap: calc(74 * var(--c)) calc(59 * var(--c)); }
+    .case-row { gap: 0; justify-content: space-between; }
+    .row-annons { width: calc(445 * var(--c)); }
+    .row-some { grid-template-columns: calc(340 * var(--c)) calc(663 * var(--c)); align-items: center; }
+    .row-gerilla { grid-template-columns: calc(372 * var(--c)) calc(410 * var(--c)) calc(247 * var(--c)); }
+    .row-gerilla > div { padding-top: calc(28 * var(--c)); }
+    .row-gerilla h2 { letter-spacing: -.07em; }
+    .row-gerilla h2 + p { margin-top: calc(28 * var(--c)); }
+    .row-radio { grid-template-columns: calc(500 * var(--c)) calc(307 * var(--c)); align-items: center; }
+    .row-sandy { grid-template-columns: calc(477 * var(--c)) calc(535 * var(--c)); }
+    .phones { grid-template-columns: repeat(2, calc(232 * var(--c))) 1fr; gap: calc(28 * var(--c)); }
+    .phones img:last-child { width: calc(232 * var(--c)); justify-self: end; }
+    .row-event { width: calc(432 * var(--c)); }
+    .case-page .kampanj { margin-top: calc(60 * var(--c)); }
+    .case-page .kampanj + * { margin-top: calc(12 * var(--c)); }
+    .case-page .manus p { font-size: max(12px, calc(14 * var(--c))); }
+  }
+
+  /* ---------- Photography: rows that run off the right edge, from Photography.pdf ---------- */
+  .photo-page { --c: 1px; --side: 20px; --row: 96vw; padding: 32px 0 64px; overflow: hidden; }
+  .photo-page h2, .photo-page h3 { font-weight: 600; letter-spacing: -.05em; line-height: 1.21; padding: 0 var(--side); }
+  .photo-page h2 { font-size: clamp(30px, 9vw, 48px); }
+  .photo-page h3 { font-size: clamp(22px, 6.4vw, 36px); margin-top: 48px; }
+  .photo-page h2 + h3 { margin-top: 16px; }
+  .photo-page .strip + h2 { margin-top: 48px; }
+  .strip { display: flex; gap: 10px; margin-top: 12px; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; cursor: grab; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip.is-dragging { cursor: grabbing; user-select: none; }
+  .strip:focus-visible { outline: 3px solid #000; outline-offset: -3px; }
+  .strip img { flex: none; height: min(var(--row), 70svh); width: auto; max-width: none; }
+  .strip-track { display: flex; gap: 10px; flex: none; }
+  @media (min-width: 900px) {
+    .photo-page { --c: min(100vw / 1440, 1.25px); --side: calc(100vw * 74 / 1440); padding: calc(41 * var(--c)) 0 calc(140 * var(--c)); }
+    .photo-page h2 { font-size: calc(48 * var(--c)); }
+    .photo-page h3 { font-size: calc(36 * var(--c)); margin-top: calc(46 * var(--c)); }
+    .photo-page h2 + h3 { margin-top: calc(28 * var(--c)); }
+    .photo-page .strip + h2 { margin-top: calc(24 * var(--c)); }
+    .strip { margin-top: calc(9 * var(--c)); }
+    .strip img { height: calc(var(--row) * var(--c)); }
+    .row-personal { --row: 455; } .row-sst { --row: 540; } .row-stads { --row: 477; } .row-kingsize { --row: 546; } .row-artists { --row: 508; }
+  }
+  /* Personal projects moves to the left by itself. The photos are in the track twice, so the loop has no seam. */
+  @media (prefers-reduced-motion: no-preference) {
+    .strip--auto { overflow: hidden; cursor: default; }
+    .strip--auto .strip-track { animation: strip-left 100s linear infinite; }
+    .strip--auto:hover .strip-track, .strip--auto:focus .strip-track { animation-play-state: paused; }
+    @keyframes strip-left { to { transform: translateX(calc(-50% - 5px)); } }
+  }
+
+  /* ---------- One long page: landing, ad-cases, photography, design, about ---------- */
+  .site-header { position: sticky; top: 0; z-index: 10; background: #fff; }
+  #page-ad-cases { padding-bottom: 64px; }
+  #page-photography { padding-bottom: 64px; }
+  .design-page { padding: 32px 20px 64px; }
+  .design-page h2 { font-weight: 600; font-size: clamp(30px, 9vw, 48px); letter-spacing: -.05em; line-height: 1.21; }
+  .design-page .case-empty { margin-top: 12px; aspect-ratio: 1292 / 455; }
+  #page-about { min-height: calc(100svh - 90px); }
+  @media (min-width: 900px), (min-aspect-ratio: 1 / 1) {
+    #page-ad-cases { padding-bottom: calc(80 * var(--u)); }
+    #page-about { min-height: calc(100svh - 128 * var(--u)); padding-bottom: calc(40 * var(--u)); }
+  }
+  @media (min-width: 900px) {
+    #page-photography { padding-bottom: calc(100vw * 80 / 1440); }
+    .design-page { padding: calc(100vw * 41 / 1440) calc(100vw * 74 / 1440) calc(100vw * 80 / 1440); }
+    .design-page h2 { font-size: min(100vw * 48 / 1440, 60px); }
+  }
+
+  /* ---------- Landing to ad-cases: the photo stays put and the page rises over it through a soft fade ---------- */
+  .landing { position: sticky; top: 0; z-index: 0; }
+  .landing.is-past { visibility: hidden; }
+  .slides { position: absolute; inset: 0; will-change: transform; }
+  .landing-fade { position: relative; z-index: 1; height: calc(70svh + 2px); margin: -70svh 0 -2px; transform: scaleY(0); transform-origin: bottom; pointer-events: none;
+    background: linear-gradient(to top, #fff 0%, rgba(255,255,255,.98) 6%, rgba(255,255,255,.9) 18%, rgba(255,255,255,.74) 32%, rgba(255,255,255,.5) 48%, rgba(255,255,255,.26) 64%, rgba(255,255,255,.1) 80%, rgba(255,255,255,.03) 91%, rgba(255,255,255,0) 100%); }
+  #home { position: relative; z-index: 1; background: #fff; }
+
+  /* Landscape windows: the 1440x800 Figma frame covers the window, and the logo and menu scale
+     with the photo so they keep their Figma proportions. Each photo has its exact Figma
+     x, y, width and height. When the window is flatter than the frame, --keep decides what is
+     trimmed: 0 keeps the top of the photo, .5 trims top and bottom equally, 1 keeps the bottom. */
+  @media (min-aspect-ratio: 1 / 1) {
+    .landing { --px: max(100vw / 1440, 100svh / 800); --logo: min(100vw / 1440, 100svh / 560); }
+    .landing-logo { width: calc(800 * var(--logo)); }
+    .landing .menu { margin-top: calc(6 * var(--logo)); }
+    .landing .menu a { font-size: calc(32 * var(--logo)); }
+    .landing .menu a + a { margin-left: calc(72 * var(--logo)); }
+    .slide { inset: auto; max-width: none;
+             left: calc(50% + (var(--x) - 720) * var(--px)); top: calc((100% - 800 * var(--px)) * var(--keep) + var(--y) * var(--px));
+             width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px)); }
+    .slide-1 { --keep: 0; --x: 0; --y: -483; --w: 1453; --h: 1816; }
+    .slide-2 { --keep: .5; --x: -10; --y: -716; --w: 1461; --h: 2191; }
+    .slide-3 { --keep: .5; --x: 0; --y: -338; --w: 1441; --h: 1799; }
+    .slide-4 { --keep: .5; --x: 0; --y: 0; --w: 1453; --h: 818; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .case img, .menu a, .logo-link { transition: none; }
+    .case:hover img, .case:active img { transform: none; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Landing: four photos, changing every 2 seconds -->
+<section id="page-landing" class="page landing" tabindex="-1">
+  <div class="slides">
+  <img class="slide slide-1 is-active" src="assets/rot1.jpg" alt="">
+  <img class="slide slide-2" src="assets/rot2.jpg" alt="">
+  <img class="slide slide-3" src="assets/rot3.jpg" alt="">
+  <img class="slide slide-4" src="assets/rot4.jpg" alt="">
+  </div>
+  <div class="landing-lockup">
+    <h1><img class="landing-logo" src="assets/logo-outline.png" width="1764" height="356" alt="Melissa Zabihi"></h1>
+    <nav class="menu" aria-label="Meny">
+      <a href="#ad-cases">ad-cases</a>
+      <a href="#photography">photography</a>
+      <a href="#design">design</a>
+      <a href="#about">about</a>
+    </nav>
+  </div>
+</section>
+
+<!-- Soft edge between landing and the page -->
+<div class="landing-fade" aria-hidden="true"></div>
+
+<!-- Shared header -->
+<header id="site-header" class="site-header">
+  <div class="inner">
+    <a class="logo-link" href="#"><img src="assets/logo-black.png" width="1765" height="352" alt="Melissa Zabihi, till startsidan"></a>
+    <nav class="menu" aria-label="Meny">
+      <a href="#ad-cases">ad-cases</a>
+      <a href="#photography">photography</a>
+      <a href="#design">design</a>
+      <a href="#about">about</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+<!-- Ad-cases -->
+<section id="page-ad-cases" class="page" tabindex="-1">
+  <h2 class="sr-only">Ad-cases</h2>
+  <div class="cases">
+    <a class="case" href="#case-oatly"><img src="assets/oatly.jpg" alt=""><span>Oatly</span></a>
+    <a class="case" href="#case-sandy-zine"><img src="assets/sandy.jpg" alt=""><span>Sandy Zine vol.1</span></a>
+    <a class="case" href="#case-matratt"><img src="assets/matratt.jpg" alt=""><span>Räddningsmissionen MatRätt</span></a>
+    <a class="case case--shadow" href="#case-early-bird"><img src="assets/earlybird.jpg" alt=""><span>Early Bird</span></a>
+  </div>
+</section>
+
+<!-- Photography -->
+<section id="page-photography" class="page photo-page" tabindex="-1">
+  <h2 class="sr-only">Photography</h2>
+  <h2 id="ph-personal">Personal projects</h2>
+  <div class="strip strip--auto row-personal" role="region" aria-labelledby="ph-personal" tabindex="0"><div class="strip-track">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-0602v2.jpg" width="825" height="1100" alt="Svartvit studiobild av en person som böjer sig framåt i vit kjol">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-9120pt3rambrus.jpg" width="880" height="1100" alt="Person som ligger på en köksbänk i grönt ljus">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-portfolio.jpg" width="880" height="1100" alt="Närporträtt av en person som ligger ner, i sepia">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-9551.jpg" width="825" height="1100" alt="Person som står i mörkt vatten om natten">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-00012.jpg" width="883" height="1100" alt="Porträtt av en tatuerad person mot blå bakgrund">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-0237v4.jpg" width="880" height="1100" alt="Person med bar rygg mot mörkblå bakgrund">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-05463.jpg" width="841" height="1100" alt="Blåtonat porträtt av en person i vitt linne">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-0849maya-3-33.jpg" width="1954" height="1100" alt="Tre hästar som går längs en strand i skymning">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-5005.jpg" width="733" height="1100" alt="Person i grön regnjacka mot grön bakgrund">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-94141-1.jpg" width="825" height="1100" alt="Person i rosa bikinitopp som dricker ur ett glas, blixtfoto">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-img-9539brus.jpg" width="880" height="1100" alt="Sittande person med änglavingar mot turkos vägg">
+    <img loading="lazy" draggable="false" src="assets/photography/personal-dsc8273.jpg" width="1956" height="1100" alt="Person som står i en sjö framför berg">
+  </div></div>
+  <h2>Commissioned Work</h2>
+  <h3 id="ph-sst">SST fashion show</h3>
+  <div class="strip row-sst" role="region" aria-labelledby="ph-sst" tabindex="0">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1193tuula-4.jpg" width="733" height="1100" alt="Tre modeller i flätade klänningar backstage">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-0994ebba-4.jpg" width="733" height="1100" alt="Silverskor och en vit fjäderkjol">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-0849maya-5.jpg" width="733" height="1100" alt="Grön korsett och lila strumpbyxor">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-0987signe-3.jpg" width="733" height="1100" alt="Modell i mönstrad kappa mot mörkt draperi">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-0987signe-4.jpg" width="733" height="1100" alt="Närbild på grå handskar och mönstrad klänning">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1248edita-5.jpg" width="733" height="1100" alt="Modell i helvit dräkt med huva">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1383milosz-5.jpg" width="733" height="1100" alt="Modell i färgstarkt lapptäcksplagg">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1452emilie-3.jpg" width="733" height="1100" alt="Modell med hög blå huvudbonad med fransar">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1479cajsa-5.jpg" width="733" height="1100" alt="Närbild på en mörk, raggig kjol">
+    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1492izabel-2.jpg" width="880" height="1100" alt="Ljusblå strumpor och vita skor med fransar">
+  </div>
+  <h3 id="ph-stadsmission">Stockholms stadsmission</h3>
+  <div class="strip row-stads" role="region" aria-labelledby="ph-stadsmission" tabindex="0">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-pdf-1.jpg" width="775" height="1087" alt="Person i rosa huvtröja tar en selfie i en fåtölj">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-pdf-2.jpg" width="784" height="1099" alt="Person speglar sig i en hjärtformad, rosa spegel">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9104.jpg" width="786" height="1100" alt="Person som ligger på en säng i ett rosa rum med discokula">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9864-2.jpg" width="786" height="1100" alt="Ljusrosa plagg med Stockholms Stadsmissions band på en trätrappa">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-00561.jpg" width="880" height="1100" alt="Person som sitter på marken med blå halsduk">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-0327.jpg" width="880" height="1100" alt="Brun skinnfåtölj på ett övergångsställe">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-0970.jpg" width="880" height="1100" alt="Tre par sneakers mot en grå vägg">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-1034.jpg" width="880" height="1100" alt="Tre skrattande personer tätt tillsammans">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9525.jpg" width="880" height="1100" alt="Person i brun tröja och randig halsduk">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9768regskyltfix-jpg.jpg" width="880" height="1100" alt="Person i gul skinnjacka drar en svart säck över gatan">
+    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-r1-08127-0020.jpg" width="786" height="1100" alt="Person i trappa med ett ljusrosa plagg i famnen">
+  </div>
+  <h3 id="ph-kingsize">Kingsize way out west</h3>
+  <div class="strip row-kingsize" role="region" aria-labelledby="ph-kingsize" tabindex="0">
+    <img loading="lazy" draggable="false" src="assets/photography/kingsize-pdf-1.jpg" width="841" height="1265" alt="Artist på scen med mikrofonen höjd, svartvitt">
+    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2815.jpg" width="804" height="1100" alt="Artist i blå keps och blå t-shirt på scen">
+    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2470.jpg" width="825" height="1100" alt="Artist i vit rånarluva på scen framför publiken">
+    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2502.jpg" width="825" height="1100" alt="Artist i vit rånarluva mot grön bakgrund">
+    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2593.jpg" width="825" height="1100" alt="Artist på en hög scen i strålkastarljus, svartvitt">
+    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2638.jpg" width="880" height="1100" alt="Artist som sjunger och spelar elgitarr, svartvitt">
+    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2668.jpg" width="880" height="1100" alt="Leende artist i stickad tröja, svartvitt">
+    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2748.jpg" width="794" height="1100" alt="Artist på scen i rött och gult ljus">
+  </div>
+  <h3 id="ph-artists">Artists pressphotos and album covers</h3>
+  <div class="strip row-artists" role="region" aria-labelledby="ph-artists" tabindex="0">
+    <img loading="lazy" draggable="false" src="assets/photography/artists-img-0545.jpg" width="733" height="1100" alt="Artist på huk i varmt, brunt ljus">
+    <img loading="lazy" draggable="false" src="assets/photography/artists-pdf-1.jpg" width="784" height="1177" alt="Artist som böjer sig bakåt mot en gul vägg">
+    <img loading="lazy" draggable="false" src="assets/photography/artists-img-7855retusch.jpg" width="1832" height="1100" alt="Artist på huk i lång svart kappa mot blågrå fond">
+    <img loading="lazy" draggable="false" src="assets/photography/artists-img-3390.jpg" width="818" height="1100" alt="Porträtt av en artist mot mörkröd bakgrund">
+    <img loading="lazy" draggable="false" src="assets/photography/artists-img-5368edit.jpg" width="1100" height="1100" alt="Skivomslag: porträtt med röd spraytext">
+    <img loading="lazy" draggable="false" src="assets/photography/artists-img-9175.jpg" width="904" height="1100" alt="Artist i jeansjacka på en gata med suddiga förbipasserande">
+    <img loading="lazy" draggable="false" src="assets/photography/artists-img-9831ram2.jpg" width="885" height="1100" alt="Artist på huk i röd träningsjacka">
+  </div>
+</section>
+
+<!-- Design: waiting for a reference. Replace the grey box with the real content. -->
+<section id="page-design" class="page design-page" tabindex="-1">
+  <h2>Design</h2>
+  <div class="case-empty">Design kommer här</div>
+</section>
+
+<!-- About -->
+<section id="page-about" class="page" tabindex="-1">
+  <div class="about">
+    <div class="photos">
+      <img class="photo-skate" src="assets/skate.jpg" alt="Svartvitt foto av en person som skejtar i en ramp">
+      <img class="photo-portrait" src="assets/portrait.jpg" alt="Porträtt av Melissa Zabihi">
+    </div>
+    <h2 class="about-title"><img src="assets/vem-ar-jag.png" width="2566" height="827" alt="Vem är jag?"></h2>
+    <div class="about-copy body-text">
+      <p>I mitt hjärta kommer jag alltid vara en skate-unge och fotonörd. Jag har skejtat i 12 år och fotograferat i 10 år. Det är två stora intressen som verkligen påverkat vem jag är och min stil i mitt skapande. Jag är inte rädd för att bryta regler och sticka ut samtidigt som jag kan snöa in mig på smådetaljer för att min vision ska sitta helt perfekt.</p>
+      <p>Jag älskar allt som har med visuellt skapande att göra och är definitivt både en kreatör och hantverkare. Jag har massa idéer och visioner men har också en stor passion för att skapa design, foton och film.</p>
+      <p>Efter att ha frilansat som fotograf i många år så har jag insett att det inte var kameran som var det viktigaste för mig. Det var konceptet, idén och hur allt det visuella samspelar tillsammans för att få fram ett budskap. Jag insåg helt enkelt att jag är mer än en fotograf, jag är även art director.</p>
+      <p>Jag har växt upp med fyra kulturer: kinesisk, persisk, indisk och svensk. Det har inte bara gjort mig till en matälskare utan det har också gett mig mycket perspektiv och förståelse för hur mycket representation betyder för folk. Jag ser ett stort ansvar med att vara art director och fotograf då jag vill skapa innehåll som får människor att känna sig sedda.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Case pages. "Lorem ipsum" (Early Bird only) marks copy that still has to be pasted in from Figma. -->
+<main id="page-case-oatly" class="page case-page" tabindex="-1" hidden>
+  <div>
+    <h1>Not magic but it sure taste like it</h1>
+    <p class="case-credits">Melissa AD, Thelma Blomstedt AD, Denise Tylomark AD, Julia Hskym AD<br>Min roll: AD, styling, scenografi och filmredigering<br>Fiktivt case</p>
+    <div class="case-facts">
+      <section><h2>Brief</h2><p>Skapa en identitet eller story kring Oatly Havredryck choklad</p></section>
+      <section><h2>Insikt</h2><p>Se allt i rosenrött</p></section>
+      <section><h2>Lösning</h2><p>Överdriva hur allt runt om förskönas när man dricker oatly choklad dryck för att det sure taste like magic</p></section>
+    </div>
+  </div>
+  <!-- BILD: soffscenen --><div class="case-mid case-empty is-wide">Bild/film: soffscenen</div>
+  <div class="case-mid case-grid">
+    <video controls playsinline preload="none" width="720" height="1280" poster="assets/cases/oatly-reel-1.jpg" src="assets/cases/oatly-reel-1.mp4" aria-label="Oatly, reel 1"></video>
+    <video controls playsinline preload="none" width="720" height="1280" poster="assets/cases/oatly-reel-2.jpg" src="assets/cases/oatly-reel-2.mp4" aria-label="Oatly, reel 2"></video>
+    <div class="case-empty is-tall">Bild 3</div>
+    <div class="case-empty is-tall">Bild 4</div>
+  </div>
+</main>
+
+<main id="page-case-early-bird" class="page case-page" tabindex="-1" hidden>
+  <div>
+    <h1>Det måste varit Early bird</h1>
+    <!-- TEXT: credits --><p class="case-credits">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+    <div class="case-facts">
+      <section><h2>Brief</h2><!-- TEXT --><p>Lorem ipsum dolor sit amet, consectetur adipiscing.</p></section>
+      <section><h2>Insikt</h2><!-- TEXT --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p></section>
+      <section><h2>Lösning</h2><!-- TEXT --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p></section>
+    </div>
+  </div>
+  <!-- BILD: familjen vid bordet --><div class="case-mid case-empty is-wide">Bild: familjen vid bordet</div>
+  <div class="case-mid case-grid">
+    <div class="case-empty is-tall">Bild 1</div>
+    <div class="case-empty is-tall">Bild 2</div>
+    <div class="case-empty is-low">Bild 3</div>
+    <div class="case-empty is-low">Bild 4</div>
+  </div>
+</main>
+
+<main id="page-case-matratt" class="page case-page" tabindex="-1" hidden>
+  <div>
+    <h1>Fine dining?</h1>
+    <p class="case-credits">Melissa AD, Robyn Lenshow CW, Martina CW<br>Min roll: AD, AI prompt och grafisk design.<br>Fiktivt case</p>
+    <div class="case-facts">
+      <section><h2>Brief</h2><p>Skapa en kampanj för MatRätt som väcker intresse och ökar kännedom. Kampanjen riktar sig till beslutsfattare på företag som hanterar livsmedelsöverskott.</p></section>
+      <section><h2>Insikt</h2><p>Små portioner uppstår i sammanhang av både lyx och brist.</p></section>
+      <section><h2>Lösning</h2><p>Målgruppen dras in av den lyxiga fine dining estetiken, men möts istället av ett viktigt budskap om ekonomisk utsatthet och matsvinn. Kontrasten mellan fine dining och matfattigdom väcker känslor.</p></section>
+    </div>
+  </div>
+  <div class="row-annons"><img loading="lazy" src="assets/cases/matratt-annons.jpg" width="1100" height="1561" alt="Annons för MatRätt: Fine dining? Nej, det ska bara räcka hela veckan."></div>
+  <div class="case-row row-some">
+    <section><h2>Caption</h2>
+      <p>I Sverige finns det ett stort matunderskott bland befolkningen och många tvingas gå hungriga. Trots detta slängs 100 000 ton ätbar mat varje år.</p>
+      <p>MatRätt ger över 10 000 medlemmar i Göteborg tillgång till mat med lägre priser som annars hade svinnats. Svinn som vi gladeligen tar tillvara på, innan det blir avfall.</p>
+      <p>Såhär går det till:</p><p>1. Ni har mat över. Ni meddelar MatRätt vad ni vill skänka.</p><p>2. Vi sköter transporten och hämtar maten.</p><p>3. Vi säljer maten till kraftigt reducerade priser för människor i ekonomisk utsatthet.</p><p>Ingen ska behöva gå hungrig. Hjälp oss fylla fler tallrikar.</p>
+    </section>
+    <img loading="lazy" src="assets/cases/matratt-some.jpg" width="1380" height="912" alt="Karusellinlägg för MatRätt i en mobil, tre bilder med silverfat och tallrik">
+  </div>
+  <div class="case-row row-gerilla">
+    <img loading="lazy" src="assets/cases/matratt-brev.jpg" width="955" height="1353" alt="Vikt inbjudan från MatRätt med rubriken Du är inbjuden till">
+    <img class="crop-gerilla" loading="lazy" src="assets/cases/matratt-gerilla.jpg" width="1024" height="1024" alt="Kypare med vita handskar lyfter en silverkupa över ett kuvert">
+    <div><h2>Gerilla: FFCR Sveriges största resturangmässa</h2><p>Man utklädd till butler går fram till utvalda personer och delar ut brev.</p></div>
+  </div>
+  <div class="case-row row-radio">
+    <section class="manus">
+      <h2>RADIO REKLAM MANUS</h2>
+      <p>MAMMA<br>Tada!</p>
+      <p>BARNET<br>Men mamma varför är det så lite mat?</p>
+      <p>MAMMA<br>Men älskling det är precis som på lyxrestaurang, där äter de alltid jättesmå portioner.</p>
+      <p>BARNET<br>Men jag är hungrig...</p>
+      <p>VO (VOICEOVER)<br>Ekonomisk utsatthet innebär ofta små portioner. MatRätt säljer vidare matsvinn till lägre priser för dem som behöver det mest. Hjälp oss fylla fler tallrikar.</p>
+    </section>
+    <video controls playsinline preload="none" width="832" height="1262" poster="assets/cases/matratt-radio.jpg" src="assets/cases/matratt-radio.mp4" aria-label="Radioreklam för MatRätt, manus bredvid"></video>
+  </div>
+</main>
+
+<main id="page-case-sandy-zine" class="page case-page" tabindex="-1" hidden>
+  <div>
+    <h1>Sandy zine</h1>
+    <p class="case-credits">Melissa Zabihi AD, Py nilsson GP, Edith Nordström CW och Alice Tande CW<br>Min roll: AD, redaktion och grafisk designer</p>
+    <div class="case-facts">
+      <section><h2>Bakgrund</h2><p>Tjejskaten i Sverige har varit liten och orepresenterad. Många lokala scener är små, kanske bara 2-3 tjejer som skejtar i varje stad.</p></section>
+      <section><h2>Insikt</h2><p>Med bara runt 20 % tjejer i skatevärlden blir man lätt ensam på sin lokala spot, vilket gör att många slutar i förtid.</p></section>
+      <section><h2>Lösning</h2><p>Vi tog fram det tryckta A5-zinet i samarbete med tjejer från hela landet och ordnade releasefester i Malmö, Stockholm och Åre. Det blev ett zine utan regler fyllt med konst, skate och viktiga texter. Eventen skapade en fysisk samlingspunkt där tjejskatescenerna möttes.</p></section>
+      <section><h2>Resultat</h2><p>Hela upplagan på 150 tryckta zines sålde slut och våra releasefester samlade tjejskejtare från flera olika städer. Projektet har även lett till att Sandy nu blir inbjudna som samarbetspartners till andra skate-events för att locka fler tjejer. Det bästa betyget kom ändå när en 17-årig skejtare kom fram under releasefesten i Stockholm och sa: <em>”Det känns som att vi tjejskejtare tar över hela staden ikväll.”</em></p></section>
+    </div>
+  </div>
+  <div class="case-row row-sandy">
+    <img loading="lazy" src="assets/cases/sandy-zine.jpg" width="898" height="1122" alt="Omslaget till Sandy zine nummer 1">
+    <img class="crop-poster" loading="lazy" src="assets/cases/sandy-poster.jpg" width="1492" height="1054" alt="Affisch för Sandys releasefest på en betongvägg">
+  </div>
+  <h2 class="center kampanj">Kampanj: Releasefest</h2>
+  <section>
+    <h2>SoMe</h2>
+    <div class="phones">
+      <img loading="lazy" src="assets/cases/sandy-malmo.jpg" width="748" height="1492" alt="Instagraminlägg: Malmö, save the date 19/9">
+      <img loading="lazy" src="assets/cases/sandy-tour.jpg" width="748" height="1492" alt="Instagraminlägg: Save the dates, 19/9 Malmö, 2/10 Stockholm, 24/10 Åre">
+      <img loading="lazy" src="assets/cases/sandy-story.jpg" width="748" height="1492" alt="Instagramstory om dj-duon We Are Sloths">
+    </div>
+  </section>
+  <video controls playsinline preload="none" width="1620" height="1080" poster="assets/cases/sandy-teaser.jpg" src="assets/cases/sandy-teaser.mp4" aria-label="Teaservideo för Sandy zine"></video>
+  <div class="row-event"><img class="crop-event" loading="lazy" src="assets/cases/sandy-event.jpg" width="1000" height="1861" alt="Facebookevenemang: Sandy Zine Release Party"></div>
+</main>
+
+<script>
+  // Landing, ad-cases, photography, design and about are one long page. Case pages open on their own.
+  const sections = ['ad-cases', 'photography', 'design', 'about'];
+  const cases = {
+    'case-oatly': 'Oatly',
+    'case-sandy-zine': 'Sandy Zine vol.1',
+    'case-matratt': 'Räddningsmissionen MatRätt',
+    'case-early-bird': 'Early Bird'
+  };
+  const landing = document.getElementById('page-landing');
+  const home = document.getElementById('home');
+  const header = document.getElementById('site-header');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const nameOf = hash => hash.replace(/^#/, '');
+  const pageOf = name => document.getElementById('page-' + name);
+  let homeY = 0; // where the visitor was before opening a case
+
+  function markMenu(name) {
+    header.querySelectorAll('.menu a').forEach(a => {
+      if (nameOf(a.hash) === name) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  function show(name, { smooth = false, focus = false, y = null } = {}) {
+    const isCase = name in cases;
+    const wasHome = !home.hidden;
+    document.querySelectorAll('video').forEach(v => v.pause()); // no sound from a page you have left
+    landing.hidden = home.hidden = isCase;
+    document.querySelector('.landing-fade').hidden = isCase;
+    document.querySelectorAll('.case-page').forEach(el => { el.hidden = el.id !== 'page-' + name; });
+    document.title = isCase ? cases[name] + ', Melissa Zabihi' : 'Melissa Zabihi';
+    markMenu(isCase ? 'ad-cases' : name);
+    const target = isCase || sections.includes(name) ? pageOf(name) : landing;
+    if (y === null) y = isCase || target === landing ? 0 : target.getBoundingClientRect().top + scrollY - header.offsetHeight + 1;
+    scrollTo({ top: y, behavior: smooth && wasHome && !isCase && !reduced.matches ? 'smooth' : 'instant' });
+    if (focus) target.focus({ preventScroll: true });
+  }
+
+  // Links inside the site
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const name = nameOf(a.hash);
+    if (name && !(name in cases) && !sections.includes(name)) return;
+    if (!home.hidden) homeY = scrollY;
+    if (name !== nameOf(location.hash)) history.pushState(null, '', name ? '#' + name : location.pathname + location.search);
+    show(name, { smooth: true, focus: true });
+  });
+
+  // Back and forward. Going back from a case returns to where you were.
+  history.scrollRestoration = 'manual';
+  addEventListener('popstate', () => {
+    const name = nameOf(location.hash);
+    show(name, { focus: true, y: home.hidden && !(name in cases) && homeY ? homeY : null });
+  });
+
+  // Landing to ad-cases. p goes from 0 (landing fills the window) to 1 (landing is covered).
+  const slidesBox = landing.querySelector('.slides');
+  const lockup = landing.querySelector('.landing-lockup');
+  const fade = document.querySelector('.landing-fade');
+  const caseGrid = document.querySelector('.cases');
+  const ramp = (p, from, to) => { const t = Math.min(1, Math.max(0, (p - from) / (to - from))); return t * t * (3 - 2 * t); };
+  function blendLanding() {
+    if (home.hidden) return;
+    const p = Math.min(1, Math.max(0, scrollY / landing.offsetHeight));
+    const move = reduced.matches ? 0 : 1;
+    const enter = ramp(p, .3, .85);
+    landing.classList.toggle('is-past', p === 1);
+    slidesBox.style.transform = `scale(${1 + .08 * p * move})`;
+    lockup.style.opacity = 1 - ramp(p, .04, .38);
+    lockup.style.transform = `translateY(${-14 * p * move}vh)`;
+    lockup.style.visibility = p > .38 ? 'hidden' : '';
+    fade.style.transform = `scaleY(${Math.min(1, p / .3)})`; // grows from nothing, so the edge is always soft
+    caseGrid.style.opacity = enter;
+    caseGrid.style.transform = enter < 1 ? `translateY(${(1 - enter) * 60 * move}px)` : '';
+  }
+  addEventListener('resize', blendLanding);
+
+  // While scrolling, the address follows the section on screen, so a reload stays there
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      blendLanding();
+      if (home.hidden) return;
+      const line = innerHeight * .5;
+      const name = sections.filter(s => pageOf(s).getBoundingClientRect().top <= line).pop() || '';
+      if (name === nameOf(location.hash)) return;
+      history.replaceState(null, '', name ? '#' + name : location.pathname + location.search);
+      markMenu(name);
+    });
+  }, { passive: true });
+
+  const first = nameOf(location.hash);
+  show(first);
+  const firstY = scrollY;
+  // The font can change line breaks above the section, so line up once more when it has loaded
+  document.fonts.ready.then(() => { if (Math.abs(scrollY - firstY) < 2) show(first); });
+  blendLanding();
+  document.documentElement.classList.remove('is-loading');
+
+  // Landing rotation, every 2 seconds. Holds still for visitors who prefer reduced motion.
+  const slides = [...document.querySelectorAll('.slide')];
+  let current = 0;
+  setInterval(() => {
+    if (landing.hidden || document.hidden || reduced.matches) return;
+    const next = (current + 1) % slides.length;
+    if (!slides[next].complete) return; // wait until the photo has loaded
+    slides[current].classList.remove('is-active');
+    slides[next].classList.add('is-active');
+    current = next;
+  }, 2000);
+
+  // Photography: the moving row holds every photo twice, the other rows can be dragged with the mouse
+  if (!reduced.matches) document.querySelectorAll('.strip--auto .strip-track').forEach(track => {
+    [...track.children].forEach(img => { const copy = img.cloneNode(); copy.alt = ''; copy.setAttribute('aria-hidden', 'true'); track.append(copy); });
+  });
+  document.querySelectorAll('.strip:not(.strip--auto)').forEach(strip => {
+    let from = null;
+    strip.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { from = { x: e.clientX, left: strip.scrollLeft }; strip.setPointerCapture(e.pointerId); strip.classList.add('is-dragging'); } });
+    strip.addEventListener('pointermove', e => { if (from) strip.scrollLeft = from.left - (e.clientX - from.x); });
+    ['pointerup', 'pointercancel'].forEach(type => strip.addEventListener(type, () => { from = null; strip.classList.remove('is-dragging'); }));
+  });
+</script>
+</body>
+</html>
