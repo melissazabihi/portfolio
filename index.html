@@ -135,9 +135,22 @@
   .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .case-row { display: grid; gap: 24px; }
   .case-page .crop-gerilla { aspect-ratio: 410 / 525; object-fit: cover; }
-  .case-page .crop-poster { aspect-ratio: 535 / 596; object-fit: cover; }
-  .case-page .crop-event { aspect-ratio: 432 / 610; object-fit: cover; object-position: top; }
-  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .case-page .crop-poster { aspect-ratio: 506 / 590; object-fit: cover; }
+  .case-page .crop-event { aspect-ratio: 428 / 606; object-fit: cover; object-position: top; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .case-page .phones { margin-top: calc(var(--gap) + 2cm); }
+  .phones img { aspect-ratio: 748 / 1492; object-fit: contain; }
+  /* Phone mockup videos on white: hide the thin line at the edge of the film */
+  .case-page .reel-mockup { background: #fff; clip-path: inset(0 2px 3px 0); }
+  .reel { position: relative; }
+  .reel button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+  .reel button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  .reel svg { width: 72px; height: 72px; padding: 16px 14px 16px 18px; border-radius: 50%; background: rgba(0, 0, 0, .55); fill: currentColor; transition: opacity .2s ease-out, transform .2s ease-out; }
+  .reel button:hover svg { transform: scale(1.06); }
+  .reel button:active svg { transform: scale(.96); }
+  .reel.is-playing svg { opacity: 0; }
+  @media (max-width: 700px) { .reel svg { width: 48px; height: 48px; padding: 11px 9px 11px 12px; } }
+  .case-page .kampanj { font-size: 28px; }
   .manus { font-family: "Courier New", Courier, monospace; text-align: center; }
   .case-page .manus h2 { font-family: inherit; font-weight: 400; font-size: 17px; margin-bottom: 32px; }
   .case-page .manus p { font-size: 14px; letter-spacing: -.04em; line-height: 1.25; }
@@ -151,7 +164,7 @@
     .case-page p { font-size: max(12px, calc(14 * var(--c))); line-height: 1.21; letter-spacing: -.05em; }
     .case-credits { margin-top: calc(14 * var(--c)); max-width: calc(600 * var(--c)); }
     .case-facts { grid-template-columns: repeat(3, 1fr); gap: calc(32 * var(--c)) calc(57 * var(--c)); margin-top: calc(28 * var(--c)); }
-    .case-mid { width: calc(913 * var(--c)); margin-left: auto; margin-right: auto; }
+    .case-mid, .case-page video.case-mid { width: calc(913 * var(--c)); margin-left: auto; margin-right: auto; }
     .case-grid { gap: calc(74 * var(--c)) calc(59 * var(--c)); }
     .case-row { gap: 0; justify-content: space-between; }
     .row-annons { width: calc(445 * var(--c)); }
@@ -161,71 +174,99 @@
     .row-gerilla h2 { letter-spacing: -.07em; }
     .row-gerilla h2 + p { margin-top: calc(28 * var(--c)); }
     .row-radio { grid-template-columns: calc(500 * var(--c)) calc(307 * var(--c)); align-items: center; }
-    .row-sandy { grid-template-columns: calc(477 * var(--c)) calc(535 * var(--c)); }
-    .phones { grid-template-columns: repeat(2, calc(232 * var(--c))) 1fr; gap: calc(28 * var(--c)); }
-    .phones img:last-child { width: calc(232 * var(--c)); justify-self: end; }
-    .row-event { width: calc(432 * var(--c)); }
-    .case-page .kampanj { margin-top: calc(60 * var(--c)); }
-    .case-page .kampanj + * { margin-top: calc(12 * var(--c)); }
+    /* Sandy zine, from "Case Sandy Zine Vol.1.pdf" */
+    #page-case-sandy-zine { padding-top: calc(47 * var(--c)); }
+    #page-case-sandy-zine h1 { font-size: calc(94 * var(--c)); }
+    #page-case-sandy-zine .case-credits { margin-top: calc(23 * var(--c)); font-size: max(12px, calc(14.7 * var(--c))); max-width: none; }
+    #page-case-sandy-zine .case-facts { grid-template-columns: calc(368 * var(--c)) calc(344 * var(--c)) calc(362 * var(--c)); gap: calc(4 * var(--c)) 0; margin-top: calc(32 * var(--c)); }
+    #page-case-sandy-zine .case-facts p { margin-top: calc(4 * var(--c)); font-size: max(12px, calc(13.7 * var(--c))); max-width: 26.8em; }
+    #page-case-sandy-zine .case-facts section:nth-child(-n+2) p { max-width: 20.8em; }
+    #page-case-sandy-zine .case-facts section:nth-child(3) p { max-width: 23.7em; }
+    #page-case-sandy-zine .zine { margin-top: calc(47 * var(--c)); }
+    .case-page .zine { --book: calc(888 * var(--c)); }
+    .case-page .sandy-teaser { width: calc(988 * var(--c)); margin: calc(78 * var(--c)) auto 0; }
+    .row-sandy { width: calc(1040 * var(--c)); margin: 0 auto; grid-template-columns: calc(428 * var(--c)) calc(506 * var(--c)); }
+    .case-page .phones { width: calc(1040 * var(--c)); margin: calc(120 * var(--c) + 2cm) auto 0; grid-template-columns: repeat(4, calc(231 * var(--c))); gap: 0; justify-content: space-between; }
+    .case-page .sandy-collage { width: calc(1103 * var(--c)); max-width: none; margin: calc(104 * var(--c)) calc(-14.5 * var(--c)) 0; }
+    .case-page .kampanj { font-size: calc(35.3 * var(--c)); margin-top: calc(84 * var(--c)); }
+    .case-page .kampanj + * { margin-top: calc(78 * var(--c)); }
     .case-page .manus p { font-size: max(12px, calc(14 * var(--c))); }
   }
 
-  /* ---------- Photography: rows that run off the right edge, from Photography.pdf ---------- */
-  .photo-page { --c: 1px; --side: 20px; --row: 96vw; padding: 32px 0 64px; overflow: hidden; }
+  /* ---------- Photography: rows that run off the right edge, from "Photography (2).pdf" ---------- */
+  .photo-page { --c: 1px; --side: 20px; --row: 96vw; --between: 10px; padding: 32px 0 64px; overflow: hidden; }
   .photo-page h2, .photo-page h3 { font-weight: 600; letter-spacing: -.05em; line-height: 1.21; padding: 0 var(--side); }
   .photo-page h2 { font-size: clamp(30px, 9vw, 48px); }
   .photo-page h3 { font-size: clamp(22px, 6.4vw, 36px); margin-top: 48px; }
-  .photo-page h2 + h3 { margin-top: 16px; }
-  .photo-page .strip + h2 { margin-top: 48px; }
-  .strip { display: flex; gap: 10px; margin-top: 12px; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; cursor: grab; }
+  .photo-page .ruled { margin-top: 48px; padding-bottom: 12px; border-bottom: 1px solid #000; }
+  .photo-page .ruled + h3 { margin-top: 24px; }
+  .design-page .zine + h2, .design-page .strip-wrap + h2 { margin-top: 48px; }
+  .strip-wrap { position: relative; margin-top: 12px; }
+  .strip { display: flex; gap: var(--between); padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; }
   .strip::-webkit-scrollbar { display: none; }
-  .strip.is-dragging { cursor: grabbing; user-select: none; }
-  .strip:focus-visible { outline: 3px solid #000; outline-offset: -3px; }
-  .strip img { flex: none; height: min(var(--row), 70svh); width: auto; max-width: none; }
-  .strip-track { display: flex; gap: 10px; flex: none; }
+  .shot { flex: none; padding: 0; border: 0; background: #eee; cursor: zoom-in; transition: opacity .2s ease-out; }
+  .shot img { display: block; height: min(var(--row), 70svh); width: auto; max-width: none; }
+  .shot--line img { border: 1px solid #000; } /* logos on white */
+  .shot:hover { opacity: .88; }
+  .shot:active { opacity: .7; }
+  .shot:focus-visible { outline: 3px solid #000; outline-offset: -3px; box-shadow: inset 0 0 0 6px #fff; }
+  .shot:focus-visible img { outline: 3px solid #fff; outline-offset: -6px; }
+  .strip-prev, .strip-next, .viewer button { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #000; cursor: pointer; transition: opacity .2s ease-out, transform .2s ease-out; }
+  .strip-prev, .strip-next { top: calc(50% - 22px); }
+  .strip-prev { left: 8px; }
+  .strip-next { right: 8px; }
+  .strip-prev[hidden], .strip-next[hidden], .viewer button[hidden] { display: none; }
+  .strip-prev svg, .strip-next svg, .viewer svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+  .strip-prev:hover, .strip-next:hover, .viewer button:hover { transform: scale(1.12); }
+  .strip-prev:active, .strip-next:active, .viewer button:active { transform: scale(.94); opacity: .7; }
+  .strip-prev:focus-visible, .strip-next:focus-visible, .viewer button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
   @media (min-width: 900px) {
-    .photo-page { --c: min(100vw / 1440, 1.25px); --side: calc(100vw * 74 / 1440); padding: calc(41 * var(--c)) 0 calc(140 * var(--c)); }
+    .photo-page { --c: min(100vw / 1440, 1.25px); --side: calc(100vw * 74 / 1440); --between: calc(20 * var(--c)); padding: calc(41 * var(--c)) 0 calc(140 * var(--c)); }
     .photo-page h2 { font-size: calc(48 * var(--c)); }
-    .photo-page h3 { font-size: calc(36 * var(--c)); margin-top: calc(46 * var(--c)); }
-    .photo-page h2 + h3 { margin-top: calc(28 * var(--c)); }
-    .photo-page .strip + h2 { margin-top: calc(24 * var(--c)); }
-    .strip { margin-top: calc(9 * var(--c)); }
-    .strip img { height: calc(var(--row) * var(--c)); }
-    .row-personal { --row: 455; } .row-sst { --row: 540; } .row-stads { --row: 477; } .row-kingsize { --row: 546; } .row-artists { --row: 508; }
+    .photo-page h3 { font-size: calc(36 * var(--c)); margin-top: calc(63 * var(--c)); }
+    .photo-page .ruled { margin-top: calc(68 * var(--c)); padding-bottom: calc(16 * var(--c)); }
+    .photo-page .ruled + h3 { margin-top: calc(28 * var(--c)); }
+    .design-page .zine + h2, .design-page .strip-wrap + h2 { margin-top: calc(68 * var(--c)); }
+    .strip-wrap { margin-top: calc(13 * var(--c)); }
+    .shot img { height: calc(var(--row) * var(--c)); }
+    .strip-prev { left: 15px; }
+    .strip-next { right: 15px; }
+    .strip-wrap { --row: 510; } /* the same photo height in every row */
+    .row-personal { --between: calc(8 * var(--c)); }
   }
-  /* Personal projects moves to the left by itself. The photos are in the track twice, so the loop has no seam. */
-  @media (prefers-reduced-motion: no-preference) {
-    .strip--auto { overflow: hidden; cursor: default; }
-    .strip--auto .strip-track { animation: strip-left 100s linear infinite; }
-    .strip--auto:hover .strip-track, .strip--auto:focus .strip-track { animation-play-state: paused; }
-    @keyframes strip-left { to { transform: translateX(calc(-50% - 5px)); } }
+  /* The large photo. --r is its width divided by its height. */
+  .viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #000; overflow: hidden; cursor: zoom-out; }
+  .viewer::backdrop { background: #fff; }
+  .viewer img { --w: 100vw; --h: 100svh - 128px; position: absolute; top: calc(50% - 4px); left: 50%; transform: translate(-50%, -50%); width: min(var(--w), (var(--h)) * var(--r, 1)); height: auto; aspect-ratio: var(--r, 1); max-width: none; background: #eee; cursor: default; user-select: none; }
+  .viewer-close { top: 8px; right: 12px; }
+  .viewer .viewer-prev { left: 12px; bottom: 10px; }
+  .viewer .viewer-next { right: 12px; bottom: 10px; }
+  .viewer-count { position: absolute; left: 50%; bottom: 23px; transform: translateX(-50%); font-weight: 600; font-size: 15px; letter-spacing: -.05em; line-height: 1.21; font-variant-numeric: tabular-nums; }
+  @media (min-width: 900px) {
+    .viewer img { --w: 100vw - 176px; --h: 100svh - 96px; top: 50%; }
+    .viewer .viewer-prev, .viewer .viewer-next { top: 20%; bottom: auto; width: 88px; height: 60%; border-radius: 0; background: none; } /* a large area, so a near miss does not close the photo */
+    .viewer .viewer-prev { left: 0; }
+    .viewer .viewer-next { right: 0; }
+    .viewer-close { margin: 0 10px; }
+    .viewer-count { bottom: 15px; }
   }
+  @media (prefers-reduced-motion: reduce) { .shot, .strip-prev, .strip-next, .viewer button { transition: none; } }
 
-  /* ---------- One long page: landing, ad-cases, photography, design, about ---------- */
+  /* ---------- The pages: ad-cases, photography, design, about ---------- */
   .site-header { position: sticky; top: 0; z-index: 10; background: #fff; }
   #page-ad-cases { padding-bottom: 64px; }
-  #page-photography { padding-bottom: 64px; }
-  .design-page { padding: 32px 20px 64px; }
-  .design-page h2 { font-weight: 600; font-size: clamp(30px, 9vw, 48px); letter-spacing: -.05em; line-height: 1.21; }
-  .design-page .case-empty { margin-top: 12px; aspect-ratio: 1292 / 455; }
+  #page-photography, #page-design { padding-bottom: 64px; }
   #page-about { min-height: calc(100svh - 90px); }
   @media (min-width: 900px), (min-aspect-ratio: 1 / 1) {
     #page-ad-cases { padding-bottom: calc(80 * var(--u)); }
-    #page-about { min-height: calc(100svh - 128 * var(--u)); padding-bottom: calc(40 * var(--u)); }
+    #page-about { min-height: calc(100svh - 130 * var(--u)); padding-bottom: calc(40 * var(--u)); }
   }
   @media (min-width: 900px) {
-    #page-photography { padding-bottom: calc(100vw * 80 / 1440); }
-    .design-page { padding: calc(100vw * 41 / 1440) calc(100vw * 74 / 1440) calc(100vw * 80 / 1440); }
-    .design-page h2 { font-size: min(100vw * 48 / 1440, 60px); }
+    #page-photography, #page-design { padding-bottom: calc(100vw * 80 / 1440); }
   }
 
-  /* ---------- Landing to ad-cases: the photo stays put and the page rises over it through a soft fade ---------- */
-  .landing { position: sticky; top: 0; z-index: 0; }
-  .landing.is-past { visibility: hidden; }
-  .slides { position: absolute; inset: 0; will-change: transform; }
-  .landing-fade { position: relative; z-index: 1; height: calc(70svh + 2px); margin: -70svh 0 -2px; transform: scaleY(0); transform-origin: bottom; pointer-events: none;
-    background: linear-gradient(to top, #fff 0%, rgba(255,255,255,.98) 6%, rgba(255,255,255,.9) 18%, rgba(255,255,255,.74) 32%, rgba(255,255,255,.5) 48%, rgba(255,255,255,.26) 64%, rgba(255,255,255,.1) 80%, rgba(255,255,255,.03) 91%, rgba(255,255,255,0) 100%); }
-  #home { position: relative; z-index: 1; background: #fff; }
+  .slides { position: absolute; inset: 0; }
+
 
   /* Landscape windows: the 1440x800 Figma frame covers the window, and the logo and menu scale
      with the photo so they keep their Figma proportions. Each photo has its exact Figma
@@ -249,6 +290,46 @@
     .slide, .case img, .menu a, .logo-link { transition: none; }
     .case:hover img, .case:active img { transform: none; }
   }
+
+  /* ---------- Sandy zine: the whole zine, to flip through ----------
+     Each leaf is one sheet of paper: front = right-hand page, back = left-hand page.
+     Phones show one page at a time and slide across the spread. */
+  .zine { --room: calc(84svh - 90px); --book: 100%; width: min(100%, var(--book), var(--room) * 1.41); margin-left: auto; margin-right: auto; }
+  .zine-stage { position: relative; margin: 14px auto 0; width: 100%; aspect-ratio: 2256 / 1600; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y pinch-zoom; }
+  .zine-stage:focus-visible { outline: 3px solid #000; outline-offset: 6px; }
+  .zine-book { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transition: transform .8s ease-in-out; }
+  .zine-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; transform: perspective(2600px) rotateY(0deg);
+    /* z-index changes halfway, when the sheet stands straight up */
+    transition: transform .8s ease-in-out, z-index 0s .4s, visibility 0s .8s; visibility: hidden; }
+  .zine-leaf.is-near { visibility: visible; transition-delay: 0s, .4s, 0s; }
+  .zine-leaf.is-turned { transform: perspective(2600px) rotateY(-180deg); }
+  .zine-face { position: absolute; inset: 0; overflow: hidden; background: #eee; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 2px rgba(40, 20, 30, .12), 0 10px 26px rgba(40, 20, 30, .1); }
+  .zine-face--back { transform: rotateY(180deg); }
+  .zine-face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.2), rgba(0,0,0,.05) 4%, rgba(0,0,0,0) 11%); }
+  .zine-face--back::after { background: linear-gradient(to left, rgba(0,0,0,.2), rgba(0,0,0,.05) 4%, rgba(0,0,0,0) 11%); }
+  .zine .zine-face img { width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
+  .zine-bar { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; font-weight: 600; font-size: 15px; letter-spacing: -.05em; line-height: 1.21; }
+  .zine-count { min-width: 9.5em; text-align: center; font-variant-numeric: tabular-nums; }
+  .zine-bar button { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #000; font: inherit; letter-spacing: inherit; cursor: pointer; transition: opacity .2s ease-out; }
+  .zine-bar button:hover { opacity: .55; }
+  .zine-bar button:active { opacity: .35; }
+  .zine-bar button:disabled { opacity: .2; cursor: default; }
+  .zine-bar button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  .zine-bar button[hidden] { display: none; }
+  .zine-bar svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+  .zine:fullscreen { --room: calc(100svh - 110px); width: 100%; max-width: none; display: flex; flex-direction: column; justify-content: center; background: #fff; padding: 0 16px; }
+  .zine:fullscreen .zine-stage { width: min(100%, var(--room) * 1.41); }
+  .zine:fullscreen h2 { display: none; }
+  @media (max-width: 700px) {
+    .zine { width: min(100%, var(--room) * .705); }
+    .zine-stage { aspect-ratio: 1128 / 1600; overflow: hidden; }
+    .zine:fullscreen .zine-stage { width: min(100%, var(--room) * .705); }
+    .zine-book { width: 200%; }
+  }
+  /* On the design page the closed zine lies at the left edge, as in Design.pdf */
+  .design-page .zine--left:not(:fullscreen) { --fit: min(100% - 2 * var(--side), var(--room) * .705); width: var(--fit); margin: 0 var(--side); }
+  @media (min-width: 701px) { .design-page .zine--left:not(:fullscreen) { --fit: min(100% - 2 * var(--side), 1016 * var(--c), var(--room) * 1.41); } .zine--left:not(:fullscreen) .zine-bar { justify-content: flex-start; } }
+  @media (prefers-reduced-motion: reduce) { .zine-book, .zine-leaf, .zine-leaf.is-near, .zine-bar button { transition: none; } }
 </style>
 </head>
 <body class="antialiased">
@@ -272,8 +353,6 @@
   </div>
 </section>
 
-<!-- Soft edge between landing and the page -->
-<div class="landing-fade" aria-hidden="true"></div>
 
 <!-- Shared header -->
 <header id="site-header" class="site-header">
@@ -305,75 +384,168 @@
 <section id="page-photography" class="page photo-page" tabindex="-1">
   <h2 class="sr-only">Photography</h2>
   <h2 id="ph-personal">Personal projects</h2>
-  <div class="strip strip--auto row-personal" role="region" aria-labelledby="ph-personal" tabindex="0"><div class="strip-track">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-0602v2.jpg" width="825" height="1100" alt="Svartvit studiobild av en person som böjer sig framåt i vit kjol">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-9120pt3rambrus.jpg" width="880" height="1100" alt="Person som ligger på en köksbänk i grönt ljus">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-portfolio.jpg" width="880" height="1100" alt="Närporträtt av en person som ligger ner, i sepia">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-9551.jpg" width="825" height="1100" alt="Person som står i mörkt vatten om natten">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-00012.jpg" width="883" height="1100" alt="Porträtt av en tatuerad person mot blå bakgrund">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-0237v4.jpg" width="880" height="1100" alt="Person med bar rygg mot mörkblå bakgrund">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-05463.jpg" width="841" height="1100" alt="Blåtonat porträtt av en person i vitt linne">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-0849maya-3-33.jpg" width="1954" height="1100" alt="Tre hästar som går längs en strand i skymning">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-5005.jpg" width="733" height="1100" alt="Person i grön regnjacka mot grön bakgrund">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-94141-1.jpg" width="825" height="1100" alt="Person i rosa bikinitopp som dricker ur ett glas, blixtfoto">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-img-9539brus.jpg" width="880" height="1100" alt="Sittande person med änglavingar mot turkos vägg">
-    <img loading="lazy" draggable="false" src="assets/photography/personal-dsc8273.jpg" width="1956" height="1100" alt="Person som står i en sjö framför berg">
-  </div></div>
-  <h2>Commissioned Work</h2>
-  <h3 id="ph-sst">SST fashion show</h3>
-  <div class="strip row-sst" role="region" aria-labelledby="ph-sst" tabindex="0">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1193tuula-4.jpg" width="733" height="1100" alt="Tre modeller i flätade klänningar backstage">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-0994ebba-4.jpg" width="733" height="1100" alt="Silverskor och en vit fjäderkjol">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-0849maya-5.jpg" width="733" height="1100" alt="Grön korsett och lila strumpbyxor">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-0987signe-3.jpg" width="733" height="1100" alt="Modell i mönstrad kappa mot mörkt draperi">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-0987signe-4.jpg" width="733" height="1100" alt="Närbild på grå handskar och mönstrad klänning">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1248edita-5.jpg" width="733" height="1100" alt="Modell i helvit dräkt med huva">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1383milosz-5.jpg" width="733" height="1100" alt="Modell i färgstarkt lapptäcksplagg">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1452emilie-3.jpg" width="733" height="1100" alt="Modell med hög blå huvudbonad med fransar">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1479cajsa-5.jpg" width="733" height="1100" alt="Närbild på en mörk, raggig kjol">
-    <img loading="lazy" draggable="false" src="assets/photography/sst-img-1492izabel-2.jpg" width="880" height="1100" alt="Ljusblå strumpor och vita skor med fransar">
+  <div class="strip-wrap row-personal">
+    <div class="strip" role="region" aria-labelledby="ph-personal">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-0602v2.jpg" width="825" height="1100" alt="Svartvit studiobild av en person som böjer sig framåt i vit kjol"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-9120pt3rambrus.jpg" width="880" height="1100" alt="Person som ligger på en köksbänk i grönt ljus"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-portfolio.jpg" width="880" height="1100" alt="Närporträtt av en person som ligger ner, i sepia"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-9551.jpg" width="825" height="1100" alt="Person som står i mörkt vatten om natten"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-00012.jpg" width="883" height="1100" alt="Porträtt av en tatuerad person mot blå bakgrund"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-0237v4.jpg" width="880" height="1100" alt="Person med bar rygg mot mörkblå bakgrund"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-05463.jpg" width="841" height="1100" alt="Blåtonat porträtt av en person i vitt linne"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-0849maya-3-33.jpg" width="1954" height="1100" alt="Tre hästar som går längs en strand i skymning"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-5005.jpg" width="733" height="1100" alt="Person i grön regnjacka mot grön bakgrund"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-94141-1.jpg" width="825" height="1100" alt="Person i rosa bikinitopp som dricker ur ett glas, blixtfoto"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-9539brus.jpg" width="880" height="1100" alt="Sittande person med änglavingar mot turkos vägg"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-dsc8273.jpg" width="1956" height="1100" alt="Person som står i en sjö framför berg"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-melissa-20250915-0013.jpg" width="814" height="1100" alt="Rygg och höft i varmt ljus med mjuka skuggor"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
   </div>
-  <h3 id="ph-stadsmission">Stockholms stadsmission</h3>
-  <div class="strip row-stads" role="region" aria-labelledby="ph-stadsmission" tabindex="0">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-pdf-1.jpg" width="775" height="1087" alt="Person i rosa huvtröja tar en selfie i en fåtölj">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-pdf-2.jpg" width="784" height="1099" alt="Person speglar sig i en hjärtformad, rosa spegel">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9104.jpg" width="786" height="1100" alt="Person som ligger på en säng i ett rosa rum med discokula">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9864-2.jpg" width="786" height="1100" alt="Ljusrosa plagg med Stockholms Stadsmissions band på en trätrappa">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-00561.jpg" width="880" height="1100" alt="Person som sitter på marken med blå halsduk">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-0327.jpg" width="880" height="1100" alt="Brun skinnfåtölj på ett övergångsställe">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-0970.jpg" width="880" height="1100" alt="Tre par sneakers mot en grå vägg">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-1034.jpg" width="880" height="1100" alt="Tre skrattande personer tätt tillsammans">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9525.jpg" width="880" height="1100" alt="Person i brun tröja och randig halsduk">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9768regskyltfix-jpg.jpg" width="880" height="1100" alt="Person i gul skinnjacka drar en svart säck över gatan">
-    <img loading="lazy" draggable="false" src="assets/photography/stadsmission-r1-08127-0020.jpg" width="786" height="1100" alt="Person i trappa med ett ljusrosa plagg i famnen">
+  <h2 class="ruled">Commissioned Work</h2>
+  <h3 id="ph-sst">SST fashion show backstage photography</h3>
+  <div class="strip-wrap row-sst">
+    <div class="strip" role="region" aria-labelledby="ph-sst">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-1193tuula-4.jpg" width="733" height="1100" alt="Tre modeller i flätade klänningar backstage"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-0994ebba-4.jpg" width="733" height="1100" alt="Silverskor och en vit fjäderkjol"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-0849maya-5.jpg" width="733" height="1100" alt="Grön korsett och lila strumpbyxor"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-0987signe-3.jpg" width="733" height="1100" alt="Modell i mönstrad kappa mot mörkt draperi"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-0987signe-4.jpg" width="733" height="1100" alt="Närbild på grå handskar och mönstrad klänning"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-1248edita-5.jpg" width="733" height="1100" alt="Modell i helvit dräkt med huva"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-1383milosz-5.jpg" width="733" height="1100" alt="Modell i färgstarkt lapptäcksplagg"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-1452emilie-3.jpg" width="733" height="1100" alt="Modell med hög blå huvudbonad med fransar"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-1479cajsa-5.jpg" width="733" height="1100" alt="Närbild på en mörk, raggig kjol"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-1492izabel-2.jpg" width="880" height="1100" alt="Ljusblå strumpor och vita skor med fransar"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
   </div>
-  <h3 id="ph-kingsize">Kingsize way out west</h3>
-  <div class="strip row-kingsize" role="region" aria-labelledby="ph-kingsize" tabindex="0">
-    <img loading="lazy" draggable="false" src="assets/photography/kingsize-pdf-1.jpg" width="841" height="1265" alt="Artist på scen med mikrofonen höjd, svartvitt">
-    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2815.jpg" width="804" height="1100" alt="Artist i blå keps och blå t-shirt på scen">
-    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2470.jpg" width="825" height="1100" alt="Artist i vit rånarluva på scen framför publiken">
-    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2502.jpg" width="825" height="1100" alt="Artist i vit rånarluva mot grön bakgrund">
-    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2593.jpg" width="825" height="1100" alt="Artist på en hög scen i strålkastarljus, svartvitt">
-    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2638.jpg" width="880" height="1100" alt="Artist som sjunger och spelar elgitarr, svartvitt">
-    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2668.jpg" width="880" height="1100" alt="Leende artist i stickad tröja, svartvitt">
-    <img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2748.jpg" width="794" height="1100" alt="Artist på scen i rött och gult ljus">
+  <h3 id="ph-stadsmission">Stockholms stadsmission campaign</h3>
+  <div class="strip-wrap row-stads">
+    <div class="strip" role="region" aria-labelledby="ph-stadsmission">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-1034.jpg" width="880" height="1100" alt="Tre skrattande personer tätt tillsammans"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-0327.jpg" width="880" height="1100" alt="Brun skinnfåtölj på ett övergångsställe"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9768regskyltfix-jpg.jpg" width="880" height="1100" alt="Person i gul skinnjacka drar en svart säck över gatan"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-pdf-1.jpg" width="775" height="1087" alt="Person i rosa huvtröja tar en selfie i en fåtölj"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-pdf-2.jpg" width="784" height="1099" alt="Person speglar sig i en hjärtformad, rosa spegel"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9104.jpg" width="786" height="1100" alt="Person som ligger på en säng i ett rosa rum med discokula"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9864-2.jpg" width="786" height="1100" alt="Ljusrosa plagg med Stockholms Stadsmissions band på en trätrappa"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-00561.jpg" width="880" height="1100" alt="Person som sitter på marken med blå halsduk"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-0970.jpg" width="880" height="1100" alt="Tre par sneakers mot en grå vägg"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9525.jpg" width="880" height="1100" alt="Person i brun tröja och randig halsduk"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-r1-08127-0020.jpg" width="786" height="1100" alt="Person i trappa med ett ljusrosa plagg i famnen"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  </div>
+  <h3 id="ph-monki">Monki campaign</h3>
+  <div class="strip-wrap row-monki">
+    <div class="strip" role="region" aria-labelledby="ph-monki">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/monki-img-4073.jpg" width="880" height="1100" alt="Två personer i stickade huvor mot blått kakel"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/monki-img-4493.jpg" width="1650" height="1100" alt="Tre skrattande personer i kappor och kavajer"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/monki-img-4205.jpg" width="1650" height="1100" alt="Tre personer i vinterkläder i en rulltrappa framför en blå kakelvägg"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/monki-img-4624.jpg" width="880" height="1100" alt="Närbild på blå dunjacka och zebramönstrad topp"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/monki-img-3436.jpg" width="880" height="1100" alt="Leende person i beige munkjacka med uppdragen huva"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/monki-img-3769.jpg" width="880" height="1100" alt="Närporträtt av en person i randig mössa och grön jacka"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
   </div>
   <h3 id="ph-artists">Artists pressphotos and album covers</h3>
-  <div class="strip row-artists" role="region" aria-labelledby="ph-artists" tabindex="0">
-    <img loading="lazy" draggable="false" src="assets/photography/artists-img-0545.jpg" width="733" height="1100" alt="Artist på huk i varmt, brunt ljus">
-    <img loading="lazy" draggable="false" src="assets/photography/artists-pdf-1.jpg" width="784" height="1177" alt="Artist som böjer sig bakåt mot en gul vägg">
-    <img loading="lazy" draggable="false" src="assets/photography/artists-img-7855retusch.jpg" width="1832" height="1100" alt="Artist på huk i lång svart kappa mot blågrå fond">
-    <img loading="lazy" draggable="false" src="assets/photography/artists-img-3390.jpg" width="818" height="1100" alt="Porträtt av en artist mot mörkröd bakgrund">
-    <img loading="lazy" draggable="false" src="assets/photography/artists-img-5368edit.jpg" width="1100" height="1100" alt="Skivomslag: porträtt med röd spraytext">
-    <img loading="lazy" draggable="false" src="assets/photography/artists-img-9175.jpg" width="904" height="1100" alt="Artist i jeansjacka på en gata med suddiga förbipasserande">
-    <img loading="lazy" draggable="false" src="assets/photography/artists-img-9831ram2.jpg" width="885" height="1100" alt="Artist på huk i röd träningsjacka">
+  <div class="strip-wrap row-artists">
+    <div class="strip" role="region" aria-labelledby="ph-artists">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-0545.jpg" width="733" height="1100" alt="Artist på huk i varmt, brunt ljus"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-9831ram2.jpg" width="885" height="1100" alt="Artist på huk i röd träningsjacka"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-pdf-1.jpg" width="784" height="1177" alt="Artist som böjer sig bakåt mot en gul vägg"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-7855retusch.jpg" width="1832" height="1100" alt="Artist på huk i lång svart kappa mot blågrå fond"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-3390.jpg" width="818" height="1100" alt="Porträtt av en artist mot mörkröd bakgrund"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-5368edit.jpg" width="1100" height="1100" alt="Skivomslag: porträtt med röd spraytext"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-9175.jpg" width="904" height="1100" alt="Artist i jeansjacka på en gata med suddiga förbipasserande"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  </div>
+  <h3 id="ph-kingsize">Kingsize way out west</h3>
+  <div class="strip-wrap row-kingsize">
+    <div class="strip" role="region" aria-labelledby="ph-kingsize">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2815.jpg" width="804" height="1100" alt="Artist i blå keps och blå t-shirt på scen"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2638.jpg" width="880" height="1100" alt="Artist som sjunger och spelar elgitarr, svartvitt"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2748.jpg" width="794" height="1100" alt="Artist på scen i rött och gult ljus"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-pdf-1.jpg" width="841" height="1265" alt="Artist på scen med mikrofonen höjd, svartvitt"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2470.jpg" width="825" height="1100" alt="Artist i vit rånarluva på scen framför publiken"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2502.jpg" width="825" height="1100" alt="Artist i vit rånarluva mot grön bakgrund"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2593.jpg" width="825" height="1100" alt="Artist på en hög scen i strålkastarljus, svartvitt"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2668.jpg" width="880" height="1100" alt="Leende artist i stickad tröja, svartvitt"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  </div>
+  <h3 id="ph-shelta">Shelta Reebok</h3>
+  <div class="strip-wrap row-shelta">
+    <div class="strip" role="region" aria-labelledby="ph-shelta">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/shelta-img-0321.jpg" width="880" height="1100" alt="Person i rosa tröja sitter på en trottoarkant bredvid en rosa dryck"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/shelta-img-0618.jpg" width="880" height="1100" alt="Närbild på en person som dricker en rosa milkshake med sugrör"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/shelta-img-0573.jpg" width="880" height="1100" alt="Person sitter på en trappa med en rosa dryck i handen"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/shelta-img-0335.jpg" width="880" height="1100" alt="Ben i vita strumpbyxor och Reebokskor vid en trottoarkant"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/shelta-img-0780-2.jpg" width="1540" height="1100" alt="Vita Reebokskor bredvid en utspilld rosa milkshake"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  </div>
+  <h3 id="ph-junkyard">Junkyard campaign</h3>
+  <div class="strip-wrap row-junkyard">
+    <div class="strip" role="region" aria-labelledby="ph-junkyard">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/junkyard-img-1064.jpg" width="825" height="1100" alt="Två personer äter pizza på en blå skatebana"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/junkyard-img-6497.jpg" width="766" height="1100" alt="Person i grön munkjacka skuggar ögonen med handen på en strand"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/junkyard-img-6557.jpg" width="825" height="1100" alt="Närbild på vita jeans och en jordgubbstatuering på magen"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/junkyard-img-0690.jpg" width="788" height="1100" alt="Person i randig tröja sitter med en skateboard i knät"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
 <!-- Design: waiting for a reference. Replace the grey box with the real content. -->
-<section id="page-design" class="page design-page" tabindex="-1">
-  <h2>Design</h2>
-  <div class="case-empty">Design kommer här</div>
+<section id="page-design" class="page photo-page design-page" tabindex="-1">
+  <h2 class="sr-only">Design</h2>
+  <h2 id="ds-zine">Sandy zine vol.1</h2>
+  <div class="zine zine--left" role="region" aria-labelledby="ds-zine">
+    <div class="zine-stage" tabindex="0" role="group" aria-label="Sandy zine vol. 1. Bläddra med piltangenterna."><div class="zine-book"></div></div>
+    <div class="zine-bar">
+      <button type="button" class="zine-prev" aria-label="Föregående sida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+      <span class="zine-count" aria-live="polite"></span>
+      <button type="button" class="zine-next" aria-label="Nästa sida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+      <button type="button" class="zine-full" hidden>Helskärm</button>
+    </div>
+  </div>
+  <h2 id="ds-merch">Sandy merch</h2>
+  <div class="strip-wrap">
+    <div class="strip" role="region" aria-labelledby="ds-merch">
+      <button type="button" class="shot shot--line"><img loading="lazy" draggable="false" src="assets/design/merch-logo-1.jpg" width="824" height="1100" alt="Sandylogga med långa, droppande bokstäver"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/merch-logo-1-photo.jpg" width="880" height="1100" alt="Person i vit t-shirt med Sandys droppande logga"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/merch-logo-2.jpg" width="824" height="1100" alt="Taggig Sandylogga i vitt på svart"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/merch-logo-2-photo.jpg" width="847" height="1100" alt="Person i svart t-shirt med Sandys taggiga logga"></button>
+      <button type="button" class="shot shot--line"><img loading="lazy" draggable="false" src="assets/design/merch-logo-3.jpg" width="824" height="1100" alt="Sandylogga med breda, handritade bokstäver"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/merch-logo-3-photo.jpg" width="824" height="1100" alt="Person i vit t-shirt med Sandylogga på bröstet"></button>
+      <button type="button" class="shot shot--line"><img loading="lazy" draggable="false" src="assets/design/merch-logo-4.jpg" width="824" height="1100" alt="Sandylogga med stjärnor runt"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/merch-logo-4-photo.jpg" width="824" height="1100" alt="Svartvitt foto av en person i t-shirt med Sandys stjärnlogga"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 id="ds-posters">Posters</h2>
+  <div class="strip-wrap">
+    <div class="strip" role="region" aria-labelledby="ds-posters">
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/poster-24-april.jpg" width="880" height="1100" alt="Affisch för 18+ Skate den 24 april, röd text och blå skejtare"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/poster-tjejskate.jpg" width="880" height="1100" alt="Affisch för 18+ Skate den 29 maj, blå med en rosa båt och en fågel"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/poster-invitation.jpg" width="1100" height="1100" alt="Inbjudan till Sandys zinesläpp, svart med en pekande hand"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/poster-sofijah.jpg" width="770" height="1100" alt="Affisch för Sofijah, blåtonat foto av en person"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/poster-milky-rush.jpg" width="778" height="1100" alt="Affisch för Milky Rush, mjölkflaska mot röd bakgrund"></button>
+    </div>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  </div>
 </section>
 
 <!-- About -->
@@ -406,10 +578,10 @@
       <section><h2>Lösning</h2><p>Överdriva hur allt runt om förskönas när man dricker oatly choklad dryck för att det sure taste like magic</p></section>
     </div>
   </div>
-  <!-- BILD: soffscenen --><div class="case-mid case-empty is-wide">Bild/film: soffscenen</div>
+  <video class="case-mid" controls playsinline preload="none" width="1920" height="1080" poster="assets/cases/oatly-film.jpg" src="assets/cases/oatly-film.mp4" aria-label="Oatly, filmen Not magic but it sure taste like it"></video>
   <div class="case-mid case-grid">
-    <video controls playsinline preload="none" width="720" height="1280" poster="assets/cases/oatly-reel-1.jpg" src="assets/cases/oatly-reel-1.mp4" aria-label="Oatly, reel 1"></video>
-    <video controls playsinline preload="none" width="720" height="1280" poster="assets/cases/oatly-reel-2.jpg" src="assets/cases/oatly-reel-2.mp4" aria-label="Oatly, reel 2"></video>
+    <div class="reel"><video class="reel-mockup" loop playsinline preload="none" width="936" height="1678" poster="assets/cases/oatly-mockup-1.jpg" src="assets/cases/oatly-mockup-1.mp4"></video><button type="button" aria-label="Spela Oatly, reel 1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <div class="reel"><video class="reel-mockup" loop playsinline preload="none" width="936" height="1678" poster="assets/cases/oatly-mockup-2-v2.jpg" src="assets/cases/oatly-mockup-2-v2.mp4"></video><button type="button" aria-label="Spela Oatly, reel 2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
     <div class="case-empty is-tall">Bild 3</div>
     <div class="case-empty is-tall">Bild 4</div>
   </div>
@@ -473,7 +645,7 @@
 
 <main id="page-case-sandy-zine" class="page case-page" tabindex="-1" hidden>
   <div>
-    <h1>Sandy zine</h1>
+    <h1>Sandy zine vol.1</h1>
     <p class="case-credits">Melissa Zabihi AD, Py nilsson GP, Edith Nordström CW och Alice Tande CW<br>Min roll: AD, redaktion och grafisk designer</p>
     <div class="case-facts">
       <section><h2>Bakgrund</h2><p>Tjejskaten i Sverige har varit liten och orepresenterad. Många lokala scener är små, kanske bara 2-3 tjejer som skejtar i varje stad.</p></section>
@@ -482,59 +654,74 @@
       <section><h2>Resultat</h2><p>Hela upplagan på 150 tryckta zines sålde slut och våra releasefester samlade tjejskejtare från flera olika städer. Projektet har även lett till att Sandy nu blir inbjudna som samarbetspartners till andra skate-events för att locka fler tjejer. Det bästa betyget kom ändå när en 17-årig skejtare kom fram under releasefesten i Stockholm och sa: <em>”Det känns som att vi tjejskejtare tar över hela staden ikväll.”</em></p></section>
     </div>
   </div>
-  <div class="case-row row-sandy">
-    <img loading="lazy" src="assets/cases/sandy-zine.jpg" width="898" height="1122" alt="Omslaget till Sandy zine nummer 1">
-    <img class="crop-poster" loading="lazy" src="assets/cases/sandy-poster.jpg" width="1492" height="1054" alt="Affisch för Sandys releasefest på en betongvägg">
-  </div>
-  <h2 class="center kampanj">Kampanj: Releasefest</h2>
-  <section>
-    <h2>SoMe</h2>
-    <div class="phones">
-      <img loading="lazy" src="assets/cases/sandy-malmo.jpg" width="748" height="1492" alt="Instagraminlägg: Malmö, save the date 19/9">
-      <img loading="lazy" src="assets/cases/sandy-tour.jpg" width="748" height="1492" alt="Instagraminlägg: Save the dates, 19/9 Malmö, 2/10 Stockholm, 24/10 Åre">
-      <img loading="lazy" src="assets/cases/sandy-story.jpg" width="748" height="1492" alt="Instagramstory om dj-duon We Are Sloths">
+  <section class="zine" id="zine" aria-labelledby="zine-title">
+    <h2 id="zine-title">Bläddra i zinet</h2>
+    <div class="zine-stage" tabindex="0" role="group" aria-label="Sandy zine vol. 1. Bläddra med piltangenterna."><div class="zine-book"></div></div>
+    <div class="zine-bar">
+      <button type="button" class="zine-prev" aria-label="Föregående sida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+      <span class="zine-count" aria-live="polite"></span>
+      <button type="button" class="zine-next" aria-label="Nästa sida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+      <button type="button" class="zine-full" hidden>Helskärm</button>
     </div>
   </section>
-  <video controls playsinline preload="none" width="1620" height="1080" poster="assets/cases/sandy-teaser.jpg" src="assets/cases/sandy-teaser.mp4" aria-label="Teaservideo för Sandy zine"></video>
-  <div class="row-event"><img class="crop-event" loading="lazy" src="assets/cases/sandy-event.jpg" width="1000" height="1861" alt="Facebookevenemang: Sandy Zine Release Party"></div>
+  <video class="sandy-teaser" controls playsinline preload="none" width="1620" height="1080" poster="assets/cases/sandy-teaser.jpg" src="assets/cases/sandy-teaser.mp4" aria-label="Teaservideo för Sandy zine"></video>
+  <h2 class="center kampanj">Kampanj: Releasefest</h2>
+  <div class="case-row row-sandy">
+    <img class="crop-event" loading="lazy" src="assets/cases/sandy-event.jpg" width="1000" height="1861" alt="Facebookevenemang: Sandy Zine Release Party">
+    <img class="crop-poster" loading="lazy" src="assets/cases/sandy-poster.jpg" width="1492" height="1054" alt="Affisch för Sandys releasefest på en betongvägg">
+  </div>
+  <div class="phones">
+    <img loading="lazy" src="assets/cases/sandy-malmo.jpg" width="748" height="1492" alt="Instagraminlägg: Malmö, save the date 19/9">
+    <img loading="lazy" src="assets/cases/sandy-tour.jpg" width="748" height="1492" alt="Instagraminlägg: Save the dates, 19/9 Malmö, 2/10 Stockholm, 24/10 Åre">
+    <img loading="lazy" src="assets/cases/sandy-instaposter.jpg" width="748" height="1506" alt="Instagraminlägg: affischen för releasefesten på Streetlab 19/9">
+    <img loading="lazy" src="assets/cases/sandy-story.jpg" width="748" height="1492" alt="Instagramstory om dj-duon We Are Sloths">
+  </div>
+  <img class="sandy-collage" loading="lazy" src="assets/cases/sandy-releasefest.jpg" width="1367" height="888" alt="Collage med bilder från releasefesten: dj, zines och besökare">
 </main>
 
+<!-- A photo from the photography section, large -->
+<dialog class="viewer" id="viewer" aria-label="Förstorad bild">
+  <img alt="">
+  <button type="button" class="viewer-close" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button type="button" class="viewer-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+  <span class="viewer-count" aria-live="polite"></span>
+  <button type="button" class="viewer-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+</dialog>
+
 <script>
-  // Landing, ad-cases, photography, design and about are one long page. Case pages open on their own.
-  const sections = ['ad-cases', 'photography', 'design', 'about'];
-  const cases = {
+  // Every part of the site is a page of its own: landing, ad-cases, photography, design, about and the cases.
+  // Pages change through the menu and the links, never by scrolling.
+  const titles = {
+    'ad-cases': 'Ad-cases',
+    'photography': 'Photography',
+    'design': 'Design',
+    'about': 'About',
     'case-oatly': 'Oatly',
     'case-sandy-zine': 'Sandy Zine vol.1',
     'case-matratt': 'Räddningsmissionen MatRätt',
     'case-early-bird': 'Early Bird'
   };
   const landing = document.getElementById('page-landing');
-  const home = document.getElementById('home');
   const header = document.getElementById('site-header');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const nameOf = hash => hash.replace(/^#/, '');
-  const pageOf = name => document.getElementById('page-' + name);
-  let homeY = 0; // where the visitor was before opening a case
+  const nameOf = hash => { const name = hash.replace(/^#/, ''); return name in titles ? name : ''; };
+  const pageOf = name => document.getElementById('page-' + (name || 'landing'));
+  const lastY = {}; // how far down each page the visitor was, for back and forward
+  let shown = '';
 
-  function markMenu(name) {
+  function show(name, { focus = false, y = 0 } = {}) {
+    const target = pageOf(name);
+    const section = name.startsWith('case-') ? 'ad-cases' : name;
+    document.querySelectorAll('video').forEach(v => v.pause()); // no sound from a page you have left
+    document.querySelectorAll('.page').forEach(el => { el.hidden = el !== target; });
+    header.hidden = target === landing;
     header.querySelectorAll('.menu a').forEach(a => {
-      if (nameOf(a.hash) === name) a.setAttribute('aria-current', 'true');
+      if (nameOf(a.hash) === section) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-  }
-
-  function show(name, { smooth = false, focus = false, y = null } = {}) {
-    const isCase = name in cases;
-    const wasHome = !home.hidden;
-    document.querySelectorAll('video').forEach(v => v.pause()); // no sound from a page you have left
-    landing.hidden = home.hidden = isCase;
-    document.querySelector('.landing-fade').hidden = isCase;
-    document.querySelectorAll('.case-page').forEach(el => { el.hidden = el.id !== 'page-' + name; });
-    document.title = isCase ? cases[name] + ', Melissa Zabihi' : 'Melissa Zabihi';
-    markMenu(isCase ? 'ad-cases' : name);
-    const target = isCase || sections.includes(name) ? pageOf(name) : landing;
-    if (y === null) y = isCase || target === landing ? 0 : target.getBoundingClientRect().top + scrollY - header.offsetHeight + 1;
-    scrollTo({ top: y, behavior: smooth && wasHome && !isCase && !reduced.matches ? 'smooth' : 'instant' });
+    document.title = name ? titles[name] + ', Melissa Zabihi' : 'Melissa Zabihi';
+    shown = name;
+    scrollTo({ top: y, behavior: 'instant' });
     if (focus) target.focus({ preventScroll: true });
   }
 
@@ -544,64 +731,20 @@
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     const name = nameOf(a.hash);
-    if (name && !(name in cases) && !sections.includes(name)) return;
-    if (!home.hidden) homeY = scrollY;
-    if (name !== nameOf(location.hash)) history.pushState(null, '', name ? '#' + name : location.pathname + location.search);
-    show(name, { smooth: true, focus: true });
+    lastY[shown] = scrollY;
+    if (name !== shown) history.pushState(null, '', name ? '#' + name : location.pathname + location.search);
+    show(name, { focus: true });
   });
 
-  // Back and forward. Going back from a case returns to where you were.
+  // Back and forward return to where you were on the page
   history.scrollRestoration = 'manual';
   addEventListener('popstate', () => {
+    lastY[shown] = scrollY;
     const name = nameOf(location.hash);
-    show(name, { focus: true, y: home.hidden && !(name in cases) && homeY ? homeY : null });
+    show(name, { focus: true, y: lastY[name] || 0 });
   });
 
-  // Landing to ad-cases. p goes from 0 (landing fills the window) to 1 (landing is covered).
-  const slidesBox = landing.querySelector('.slides');
-  const lockup = landing.querySelector('.landing-lockup');
-  const fade = document.querySelector('.landing-fade');
-  const caseGrid = document.querySelector('.cases');
-  const ramp = (p, from, to) => { const t = Math.min(1, Math.max(0, (p - from) / (to - from))); return t * t * (3 - 2 * t); };
-  function blendLanding() {
-    if (home.hidden) return;
-    const p = Math.min(1, Math.max(0, scrollY / landing.offsetHeight));
-    const move = reduced.matches ? 0 : 1;
-    const enter = ramp(p, .3, .85);
-    landing.classList.toggle('is-past', p === 1);
-    slidesBox.style.transform = `scale(${1 + .08 * p * move})`;
-    lockup.style.opacity = 1 - ramp(p, .04, .38);
-    lockup.style.transform = `translateY(${-14 * p * move}vh)`;
-    lockup.style.visibility = p > .38 ? 'hidden' : '';
-    fade.style.transform = `scaleY(${Math.min(1, p / .3)})`; // grows from nothing, so the edge is always soft
-    caseGrid.style.opacity = enter;
-    caseGrid.style.transform = enter < 1 ? `translateY(${(1 - enter) * 60 * move}px)` : '';
-  }
-  addEventListener('resize', blendLanding);
-
-  // While scrolling, the address follows the section on screen, so a reload stays there
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      blendLanding();
-      if (home.hidden) return;
-      const line = innerHeight * .5;
-      const name = sections.filter(s => pageOf(s).getBoundingClientRect().top <= line).pop() || '';
-      if (name === nameOf(location.hash)) return;
-      history.replaceState(null, '', name ? '#' + name : location.pathname + location.search);
-      markMenu(name);
-    });
-  }, { passive: true });
-
-  const first = nameOf(location.hash);
-  show(first);
-  const firstY = scrollY;
-  // The font can change line breaks above the section, so line up once more when it has loaded
-  document.fonts.ready.then(() => { if (Math.abs(scrollY - firstY) < 2) show(first); });
-  blendLanding();
+  show(nameOf(location.hash));
   document.documentElement.classList.remove('is-loading');
 
   // Landing rotation, every 2 seconds. Holds still for visitors who prefer reduced motion.
@@ -616,15 +759,200 @@
     current = next;
   }, 2000);
 
-  // Photography: the moving row holds every photo twice, the other rows can be dragged with the mouse
-  if (!reduced.matches) document.querySelectorAll('.strip--auto .strip-track').forEach(track => {
-    [...track.children].forEach(img => { const copy = img.cloneNode(); copy.alt = ''; copy.setAttribute('aria-hidden', 'true'); track.append(copy); });
+  // Photography: arrows step one photo at a time, and a click on a photo opens it large.
+  {
+    const viewer = document.getElementById('viewer');
+    const big = viewer.querySelector('img');
+    const count = viewer.querySelector('.viewer-count');
+    let set = [], at = 0, opener = null;
+
+    const largeOf = img => img.getAttribute('src').replace(/[^/]+$/, 'large/$&');
+    function display(i) {
+      at = (i + set.length) % set.length;
+      const small = set[at];
+      big.style.setProperty('--r', small.getAttribute('width') / small.getAttribute('height'));
+      big.alt = small.alt;
+      big.src = small.src; // the small one shows until the large one has loaded
+      const large = new Image();
+      large.onload = () => { if (set[at] === small) big.src = large.src; };
+      large.src = largeOf(small);
+      new Image().src = largeOf(set[(at + 1) % set.length]);
+      count.textContent = `${at + 1} / ${set.length}`;
+    }
+    function open(imgs, i, button) {
+      set = imgs; opener = button;
+      display(i);
+      viewer.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    }
+    viewer.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    viewer.querySelector('.viewer-prev').addEventListener('click', () => display(at - 1));
+    viewer.querySelector('.viewer-next').addEventListener('click', () => display(at + 1));
+    viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+    viewer.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') display(at - 1);
+      if (e.key === 'ArrowRight') display(at + 1);
+    });
+    addEventListener('popstate', () => { if (viewer.open) viewer.close(); });
+    let touchX = null;
+    viewer.addEventListener('touchstart', e => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    viewer.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) display(at + (dx < 0 ? 1 : -1));
+    });
+
+    document.querySelectorAll('.strip-wrap').forEach(wrap => {
+      const strip = wrap.querySelector('.strip');
+      const prev = wrap.querySelector('.strip-prev');
+      const next = wrap.querySelector('.strip-next');
+      const shots = [...strip.children];
+      const imgs = shots.map(shot => shot.firstElementChild);
+      shots.forEach((shot, i) => shot.addEventListener('click', () => open(imgs, i, shot)));
+
+      let goal = null, settle = 0; // where a click is taking the row
+      function step(dir) {
+        const from = goal === null ? strip.scrollLeft : goal;
+        const stops = shots.map(shot => shot.offsetLeft - shots[0].offsetLeft);
+        const to = dir > 0 ? stops.find(x => x > from + 2) : stops.reverse().find(x => x < from - 2);
+        const max = strip.scrollWidth - strip.clientWidth;
+        goal = Math.min(max, Math.max(0, to === undefined ? (dir > 0 ? max : 0) : to));
+        strip.scrollTo({ left: goal, behavior: reduced.matches ? 'instant' : 'smooth' });
+        clearTimeout(settle);
+        settle = setTimeout(() => { goal = null; }, 900);
+      }
+      prev.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+
+      // No arrow where there is nothing more to see
+      const ends = () => {
+        const max = strip.scrollWidth - strip.clientWidth;
+        const fits = max <= parseFloat(getComputedStyle(strip).paddingRight); // only the empty margin is outside
+        prev.hidden = fits || strip.scrollLeft < 2;
+        next.hidden = fits || strip.scrollLeft > max - 2;
+      };
+      strip.addEventListener('scroll', ends, { passive: true });
+      new ResizeObserver(ends).observe(strip);
+    });
+  }
+
+  // Oatly: the phone mockups play and pause with a click, with sound
+  document.querySelectorAll('.reel').forEach(reel => {
+    const video = reel.querySelector('video');
+    const button = reel.querySelector('button');
+    button.addEventListener('click', () => {
+      if (!video.paused) return video.pause();
+      document.querySelectorAll('video').forEach(v => { if (v !== video) v.pause(); });
+      video.play().catch(() => {});
+    });
+    ['play', 'pause'].forEach(type => video.addEventListener(type, () => {
+      reel.classList.toggle('is-playing', !video.paused);
+      button.setAttribute('aria-pressed', String(!video.paused));
+    }));
   });
-  document.querySelectorAll('.strip:not(.strip--auto)').forEach(strip => {
+
+  // Sandy zine, on its case page and on the design page: 44 pages on 22 leaves. `page` is the page being read, 1 = cover, 44 = back.
+  document.querySelectorAll('.zine').forEach(zine => {
+    const PAGES = 44, LEAVES = PAGES / 2;
+    const stage = zine.querySelector('.zine-stage');
+    const book = zine.querySelector('.zine-book');
+    const prev = zine.querySelector('.zine-prev');
+    const next = zine.querySelector('.zine-next');
+    const full = zine.querySelector('.zine-full');
+    const count = zine.querySelector('.zine-count');
+    const single = matchMedia('(max-width: 700px)');
+    let page = 1, inView = false;
+
+    const leaves = Array.from({ length: LEAVES }, (_, i) => {
+      const leaf = document.createElement('div');
+      leaf.className = 'zine-leaf';
+      [2 * i + 1, 2 * i + 2].forEach((n, back) => {
+        const face = document.createElement('div');
+        face.className = 'zine-face' + (back ? ' zine-face--back' : '');
+        const img = new Image();
+        img.alt = n === 1 ? 'Omslag' : n === PAGES ? 'Baksida' : 'Sida ' + n;
+        img.draggable = false;
+        img.dataset.src = `assets/zine/page-${String(n).padStart(2, '0')}.jpg`;
+        face.append(img);
+        leaf.append(face);
+      });
+      book.append(leaf);
+      return leaf;
+    });
+
+    function render() {
+      const turned = Math.floor(page / 2); // leaves lying on the left
+      leaves.forEach((leaf, i) => {
+        const near = i >= turned - 3 && i <= turned + 2;
+        leaf.classList.toggle('is-near', near);
+        leaf.classList.toggle('is-turned', i < turned);
+        leaf.style.zIndex = i < turned ? i + 1 : LEAVES - i;
+        // Only the pages close to this one are downloaded
+        if (near && inView) leaf.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+        leaf.querySelectorAll('.zine-face').forEach((face, back) => {
+          const n = 2 * i + 1 + back;
+          face.setAttribute('aria-hidden', String(single.matches ? n !== page : Math.floor(n / 2) !== turned));
+        });
+      });
+      const left = zine.classList.contains('zine--left') && document.fullscreenElement !== zine; // the closed zine stays at the left edge
+      const x = single.matches ? (page % 2 ? -50 : 0) : turned === 0 ? (left ? -50 : -25) : turned === LEAVES && !left ? 25 : 0;
+      book.style.transform = `translateX(${x}%)`;
+      count.textContent = page === 1 ? 'Omslag' : page === PAGES ? 'Baksida' : `Sida ${single.matches ? page : `${2 * turned}–${2 * turned + 1}`} av ${PAGES}`;
+      prev.disabled = page === 1;
+      next.disabled = page === PAGES;
+    }
+
+    function go(step) {
+      const to = single.matches ? page + step : 2 * (Math.floor(page / 2) + step);
+      page = Math.min(PAGES, Math.max(1, to));
+      render();
+    }
+
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    stage.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') go(1);
+      else if (e.key === 'ArrowLeft') go(-1);
+      else return;
+      e.preventDefault();
+    });
+
+    // Swipe or drag to turn, or click the right or left half
     let from = null;
-    strip.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { from = { x: e.clientX, left: strip.scrollLeft }; strip.setPointerCapture(e.pointerId); strip.classList.add('is-dragging'); } });
-    strip.addEventListener('pointermove', e => { if (from) strip.scrollLeft = from.left - (e.clientX - from.x); });
-    ['pointerup', 'pointercancel'].forEach(type => strip.addEventListener(type, () => { from = null; strip.classList.remove('is-dragging'); }));
+    stage.addEventListener('pointerdown', e => { from = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY } : null; });
+    stage.addEventListener('pointercancel', () => { from = null; });
+    stage.addEventListener('pointerup', e => {
+      if (!from || !e.isPrimary) return;
+      const dx = e.clientX - from.x, dy = e.clientY - from.y;
+      from = null;
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) return go(dx < 0 ? 1 : -1);
+      if (Math.hypot(dx, dy) > 10) return;
+      const box = stage.getBoundingClientRect();
+      if (page === 1) go(1);
+      else if (page === PAGES) go(-1);
+      else go(e.clientX > box.left + box.width / 2 ? 1 : -1);
+    });
+
+    if (document.fullscreenEnabled) {
+      full.hidden = false;
+      full.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : zine.requestFullscreen().catch(() => {}));
+      document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement === zine ? 'Stäng' : 'Helskärm'; render(); });
+    }
+
+    single.addEventListener('change', render);
+    new IntersectionObserver((entries, seen) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      inView = true;
+      seen.disconnect();
+      render();
+    }, { rootMargin: '600px' }).observe(stage);
+    render();
   });
 </script>
 </body>
