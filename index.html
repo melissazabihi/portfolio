@@ -4,11 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Melissa Zabihi</title>
+<meta name="theme-color" content="#a0cdd2">
 <meta name="description" content="Melissa Zabihi, art director och fotograf.">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/rot1.jpg">
 <script src="https://cdn.tailwindcss.com" defer></script>
-<script>document.documentElement.classList.add("is-loading");</script>
+<script>
+  document.documentElement.classList.add("is-loading");
+  // The phone browser colours its own bars after the page: like the top of the photo on the landing, white on the other pages
+  function setBars(color) { // no color: not the landing
+    document.documentElement.classList.toggle("is-landing", Boolean(color));
+    document.documentElement.style.setProperty("--bars", color || "#ffffff");
+    document.querySelector("meta[name=theme-color]").content = color || "#ffffff";
+  }
+  setBars(location.hash.length < 2 ? "#a0cdd2" : "");
+</script>
 <style>
   @font-face { font-family: Inter; font-style: normal; font-weight: 400 700; font-display: block; src: url(assets/fonts/inter-latin.woff2) format("woff2"); }
 
@@ -31,6 +41,7 @@
   :root { --u: min(.6px + .4 * min(100vw / 1440, 100svh / 800), 100vw / 1200); --spring: cubic-bezier(.34, 1.4, .64, 1); }
 
   body { font-family: Inter, Arial, sans-serif; background: #fff; color: #000; }
+  .is-landing, .is-landing body { background: var(--bars); }
   .page[hidden] { display: none; }
   .page:focus { outline: none; }
 
@@ -53,6 +64,13 @@
   .landing { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; background: #000; color: #fff; }
   .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease-in-out; }
   .slide.is-active { opacity: 1; }
+  /* Upright phones: the top of each photo melts into the strip with the clock, which has the same colour */
+  .slide-fade { display: none; }
+  @media (max-width: 899.98px) and (max-aspect-ratio: 9999 / 10000) {
+    .slide-fade { display: block; position: absolute; top: 0; left: 0; right: 0; height: 110px; background: var(--top); opacity: 0; transition: opacity .5s ease-in-out;
+      -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, .55) 35%, rgba(0, 0, 0, .18) 70%, transparent); mask-image: linear-gradient(#000, rgba(0, 0, 0, .55) 35%, rgba(0, 0, 0, .18) 70%, transparent); }
+    .slide.is-active + .slide-fade { opacity: 1; }
+  }
   /* Tall screens (phones): fill the screen, centred on the same part of the photo as in Figma */
   .slide-1 { object-position: 50% 61%; }
   .slide-2 { object-position: 50% 63.2%; }
@@ -320,7 +338,7 @@
     .slide-4 { --keep: .5; --x: 0; --y: 0; --w: 1453; --h: 818; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .slide, .case img, .menu a, .logo-link { transition: none; }
+    .slide, .slide-fade, .case img, .menu a, .logo-link { transition: none; }
     .case:hover img, .case:active img { transform: none; }
   }
 
@@ -370,10 +388,10 @@
 <!-- Landing: four photos, changing every 2 seconds -->
 <section id="page-landing" class="page landing" tabindex="-1">
   <div class="slides">
-  <img class="slide slide-1 is-active" src="assets/rot1.jpg" alt="">
-  <img class="slide slide-2" src="assets/rot2.jpg" alt="">
-  <img class="slide slide-3" src="assets/rot3.jpg" alt="">
-  <img class="slide slide-4" src="assets/rot4.jpg" alt="">
+  <img class="slide slide-1 is-active" src="assets/rot1.jpg" alt="" data-top="#a0cdd2"><i class="slide-fade" style="--top: #a0cdd2"></i>
+  <img class="slide slide-2" src="assets/rot2.jpg" alt="" data-top="#9a9681"><i class="slide-fade" style="--top: #9a9681"></i>
+  <img class="slide slide-3" src="assets/rot3.jpg" alt="" data-top="#474d36"><i class="slide-fade" style="--top: #474d36"></i>
+  <img class="slide slide-4" src="assets/rot4.jpg" alt="" data-top="#c2cae5"><i class="slide-fade" style="--top: #c2cae5"></i>
   </div>
   <div class="landing-lockup">
     <h1><img class="landing-logo" src="assets/logo-outline.png" width="1764" height="356" alt="Melissa Zabihi"></h1>
@@ -741,6 +759,9 @@
   const landing = document.getElementById('page-landing');
   const header = document.getElementById('site-header');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const slides = [...document.querySelectorAll(".slide")];
+  const topOf = slide => slide.dataset.top;
+  let current = 0; // the landing photo that is showing
   const nameOf = hash => { const name = hash.replace(/^#/, ''); return name in titles ? name : ''; };
   const pageOf = name => document.getElementById('page-' + (name || 'landing'));
   const lastY = {}; // how far down each page the visitor was, for back and forward
@@ -752,6 +773,7 @@
     document.querySelectorAll('video').forEach(v => v.pause()); // no sound from a page you have left
     document.querySelectorAll('.page').forEach(el => { el.hidden = el !== target; });
     header.hidden = target === landing;
+    setBars(target === landing ? topOf(slides[current]) : "");
     header.querySelectorAll('.menu a').forEach(a => {
       if (nameOf(a.hash) === section) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
@@ -785,14 +807,13 @@
   document.documentElement.classList.remove('is-loading');
 
   // Landing rotation, every 2 seconds. Holds still for visitors who prefer reduced motion.
-  const slides = [...document.querySelectorAll('.slide')];
-  let current = 0;
   setInterval(() => {
     if (landing.hidden || document.hidden || reduced.matches) return;
     const next = (current + 1) % slides.length;
     if (!slides[next].complete) return; // wait until the photo has loaded
     slides[current].classList.remove('is-active');
     slides[next].classList.add('is-active');
+    setBars(topOf(slides[next]));
     current = next;
   }, 2000);
 
