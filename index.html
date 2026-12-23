@@ -25,9 +25,10 @@
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
   .is-loading body { visibility: hidden; }
 
-  /* --u is one Figma pixel. The 1440x800 Figma frame scales with the window's width AND height,
-     so landing and about fit without scrolling. Ad-cases is taller and scrolls, as in Figma. */
-  :root { --u: min(100vw / 1440, 100svh / 800); --spring: cubic-bezier(.34, 1.4, .64, 1); }
+  /* --u is one Figma pixel: exactly 1px in the 1440x800 Figma frame. Only 40% of it follows the window,
+     the rest is real pixels. If all of it followed the window, zooming in the browser would do nothing.
+     The last part keeps the logo and the menu from meeting in narrow windows. */
+  :root { --u: min(.6px + .4 * min(100vw / 1440, 100svh / 800), 100vw / 1200); --spring: cubic-bezier(.34, 1.4, .64, 1); }
 
   body { font-family: Inter, Arial, sans-serif; background: #fff; color: #000; }
   .page[hidden] { display: none; }
@@ -38,6 +39,11 @@
   .body-text { letter-spacing: -.05em; line-height: 1.21; }
 
   /* Interactive states */
+  @media (any-pointer: fine) { /* the star is the cursor everywhere */
+    * { cursor: url(assets/icons/cursor-soft-32.png) 16 15, auto !important; cursor: image-set(url(assets/icons/cursor-soft-32.png) 1x, url(assets/icons/cursor-soft-64.png) 2x) 16 15, auto !important; }
+  }
+  .arrow { display: block; width: 24px; height: 39px; background: url(assets/icons/arrow-black.png) center / contain no-repeat; filter: drop-shadow(0 0 .7px rgba(255, 255, 255, .85)) drop-shadow(0 0 .7px rgba(255, 255, 255, .6)); }
+  .strip-next .arrow, .viewer-next .arrow, .zine-next .arrow { transform: scaleX(-1); }
   .menu a, .logo-link { transition: opacity .2s ease-out; }
   .menu a:hover, .logo-link:hover { opacity: .55; }
   .menu a:active, .logo-link:active { opacity: .35; }
@@ -67,11 +73,10 @@
   /* ---------- Ad-cases: always the 2x2 grid ---------- */
   .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5svh 5vw; padding: 4svh 20px 2svh; }
   .case { display: block; min-width: 0; }
-  .case img { display: block; width: 100%; aspect-ratio: 541 / 381; object-fit: cover; transition: transform .35s var(--spring); }
+  .case img { display: block; width: 100%; aspect-ratio: 541 / 381; object-fit: cover; box-shadow: 0 4px 4px rgba(0, 0, 0, .23); transition: transform .35s var(--spring); }
   .case span { display: block; margin-top: 6px; font-weight: 500; font-size: clamp(13px, 3.4vw, 22px); letter-spacing: -.05em; line-height: 1.21; }
   .case:hover img { transform: scale(1.015); }
   .case:active img { transform: scale(.99); }
-  .case--shadow img { box-shadow: 0 4px 4px rgba(0, 0, 0, .23); }
 
   /* ---------- About ---------- */
   .about { display: grid; grid-template: "photos title" auto "copy copy" auto / auto 1fr; column-gap: 5vw; row-gap: 2svh; align-items: center; padding: 2svh 20px 1.5svh; }
@@ -103,16 +108,32 @@
     .cases { grid-template-columns: repeat(2, calc(435 * var(--u))); justify-content: center;
              gap: calc(42 * var(--u)) calc(120 * var(--u)); padding: calc(105 * var(--u)) 0 calc(10 * var(--u)); }
     .case img { aspect-ratio: 435 / 307; }
-    .case span { font-size: max(calc(24 * var(--u)), min(13px, 3svh)); margin-top: calc(6 * var(--u)); }
+    .case span { font-size: max(14px, calc(24 * var(--u))); margin-top: calc(6 * var(--u)); }
 
     .about { grid-template: "photos title" auto "photos copy" 1fr / auto minmax(0, 47em); justify-content: center; align-items: start; gap: 0 calc(115 * var(--u));
-             font-size: max(calc(15 * var(--u)), min(12px, 2.9svh)); padding: calc(101 * var(--u)) calc(13 * var(--u)) 0 calc(69 * var(--u)); }
+             font-size: max(13px, calc(15 * var(--u))); padding: calc(101 * var(--u)) calc(13 * var(--u)) 0 calc(69 * var(--u)); }
     .photos { width: calc(427 * var(--u)); height: auto; aspect-ratio: 427 / 442; }
     .photo-skate { height: 55%; }
     .photo-portrait { height: 54.75%; }
     .about-title { height: calc(121.5 * var(--u)); padding: calc(8.7 * var(--u)) 0 0 calc(4 * var(--u)); }
     .about-title img { width: calc(327 * var(--u)); max-width: none; }
     .about-copy { font-size: inherit; }
+  }
+
+  /* ---------- Phones: centred logo over a small menu, one ad-case at a time, large photos on About ---------- */
+  @media (max-width: 899.98px) and (max-aspect-ratio: 9999 / 10000) {
+    .site-header { padding: 16px 20px 6px; }
+    .site-header .inner { display: flex; flex-direction: column; align-items: center; }
+    .site-header img { width: min(66vw, 420px); }
+    .site-header .menu { justify-content: center; gap: 5.5vw; max-width: none; margin-top: 4px; }
+    .site-header .menu a { padding: 8px 0; font-size: clamp(13px, 4vw, 24px); }
+
+    .cases { grid-template-columns: 1fr; gap: 36px; padding: 28px 20px 56px; }
+    .case span { margin-top: 10px; font-size: clamp(17px, 4.8vw, 26px); }
+
+    .about { grid-template: "photos" auto "title" auto "copy" auto / 1fr; row-gap: 28px; padding: 28px 20px 48px; }
+    .photos { width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+    .about-title img { width: min(72%, 369px); margin: 0 auto; }
   }
 
   /* ---------- Case pages: one column on phones, Figma proportions from 900px ---------- */
@@ -158,7 +179,7 @@
 
   @media (min-width: 900px) {
     /* --c is one Figma pixel, by width only, because these pages scroll */
-    .case-page { --c: min(100vw / 1440, 1.25px); --gap: calc(115 * var(--c)); width: calc(1074 * var(--c)); margin: 0 auto; padding: calc(70 * var(--c)) 0 calc(140 * var(--c)); }
+    .case-page { --c: min(.6px + .4 * 100vw / 1440, 100vw / 1200); --gap: calc(115 * var(--c)); width: calc(1074 * var(--c)); margin: 0 auto; padding: calc(70 * var(--c)) 0 calc(140 * var(--c)); }
     .case-page h1 { font-size: calc(90 * var(--c)); line-height: 1.05; max-width: 11.1em; }
     .case-page h2 { font-size: calc(23 * var(--c)); }
     .case-page p { font-size: max(12px, calc(14 * var(--c))); line-height: 1.21; letter-spacing: -.05em; }
@@ -211,17 +232,17 @@
   .shot:active { opacity: .7; }
   .shot:focus-visible { outline: 3px solid #000; outline-offset: -3px; box-shadow: inset 0 0 0 6px #fff; }
   .shot:focus-visible img { outline: 3px solid #fff; outline-offset: -6px; }
-  .strip-prev, .strip-next, .viewer button { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #000; cursor: pointer; transition: opacity .2s ease-out, transform .2s ease-out; }
+  .strip-prev, .strip-next, .viewer button { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #000; cursor: pointer; transition: opacity .2s ease-out, transform .2s ease-out; }
   .strip-prev, .strip-next { top: calc(50% - 22px); }
   .strip-prev { left: 8px; }
   .strip-next { right: 8px; }
   .strip-prev[hidden], .strip-next[hidden], .viewer button[hidden] { display: none; }
-  .strip-prev svg, .strip-next svg, .viewer svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+  .viewer svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; }
   .strip-prev:hover, .strip-next:hover, .viewer button:hover { transform: scale(1.12); }
   .strip-prev:active, .strip-next:active, .viewer button:active { transform: scale(.94); opacity: .7; }
-  .strip-prev:focus-visible, .strip-next:focus-visible, .viewer button:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  .strip-prev:focus-visible, .strip-next:focus-visible, .viewer button:focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
   @media (min-width: 900px) {
-    .photo-page { --c: min(100vw / 1440, 1.25px); --side: calc(100vw * 74 / 1440); --between: calc(20 * var(--c)); padding: calc(41 * var(--c)) 0 calc(140 * var(--c)); }
+    .photo-page { --c: min(.6px + .4 * 100vw / 1440, 100vw / 1200); --side: calc(100vw * 74 / 1440); --between: calc(20 * var(--c)); padding: calc(41 * var(--c)) 0 calc(140 * var(--c)); }
     .photo-page h2 { font-size: calc(48 * var(--c)); }
     .photo-page h3 { font-size: calc(36 * var(--c)); margin-top: calc(63 * var(--c)); }
     .photo-page .ruled { margin-top: calc(68 * var(--c)); padding-bottom: calc(16 * var(--c)); }
@@ -234,6 +255,11 @@
     .strip-wrap { --row: 510; } /* the same photo height in every row */
     .row-personal { --between: calc(8 * var(--c)); }
   }
+  @media (max-width: 899.98px) and (min-aspect-ratio: 1 / 1) { /* zoomed in, or a phone on its side */
+    .photo-page h2 { font-size: 34px; }
+    .photo-page h3 { font-size: 26px; }
+    .case-page h1 { font-size: 44px; }
+  }
   /* The large photo. --r is its width divided by its height. */
   .viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #000; overflow: hidden; cursor: zoom-out; }
   .viewer::backdrop { background: #fff; }
@@ -242,7 +268,7 @@
   .viewer .viewer-prev { left: 12px; bottom: 10px; }
   .viewer .viewer-next { right: 12px; bottom: 10px; }
   .viewer-count { position: absolute; left: 50%; bottom: 23px; transform: translateX(-50%); font-weight: 600; font-size: 15px; letter-spacing: -.05em; line-height: 1.21; font-variant-numeric: tabular-nums; }
-  @media (min-width: 900px) {
+  @media (min-width: 900px), (min-aspect-ratio: 1 / 1) {
     .viewer img { --w: 100vw - 176px; --h: 100svh - 96px; top: 50%; }
     .viewer .viewer-prev, .viewer .viewer-next { top: 20%; bottom: auto; width: 88px; height: 60%; border-radius: 0; background: none; } /* a large area, so a near miss does not close the photo */
     .viewer .viewer-prev { left: 0; }
@@ -257,6 +283,13 @@
   #page-ad-cases { padding-bottom: 64px; }
   #page-photography, #page-design { padding-bottom: 64px; }
   #page-about { min-height: calc(100svh - 90px); }
+  @media (max-height: 420px) { .site-header { position: static; } } /* far zoomed in, or a phone on its side: leave the room to the photos */
+  @media (max-width: 899.98px) and (min-aspect-ratio: 1 / 1) {
+    .cases { grid-template-columns: 1fr 1fr; gap: 28px 5vw; padding: 40px 20px 10px; }
+    .strip-wrap .shot img { height: max(70svh, min(330px, 96svh)); }
+    .design-page .zine--left:not(:fullscreen) .zine-bar { justify-content: flex-start; width: max-content; }
+  }
+  @media (max-width: 560px) and (min-aspect-ratio: 1 / 1) { .cases { grid-template-columns: 1fr; } }
   @media (min-width: 900px), (min-aspect-ratio: 1 / 1) {
     #page-ad-cases { padding-bottom: calc(80 * var(--u)); }
     #page-about { min-height: calc(100svh - 130 * var(--u)); padding-bottom: calc(40 * var(--u)); }
@@ -269,11 +302,11 @@
 
 
   /* Landscape windows: the 1440x800 Figma frame covers the window, and the logo and menu scale
-     with the photo so they keep their Figma proportions. Each photo has its exact Figma
+     with the photo but also follow the browser's zoom, as --u does. Each photo has its exact Figma
      x, y, width and height. When the window is flatter than the frame, --keep decides what is
      trimmed: 0 keeps the top of the photo, .5 trims top and bottom equally, 1 keeps the bottom. */
   @media (min-aspect-ratio: 1 / 1) {
-    .landing { --px: max(100vw / 1440, 100svh / 800); --logo: min(100vw / 1440, 100svh / 560); }
+    .landing { --px: max(100vw / 1440, 100svh / 800); --logo: min(.6px + .4 * min(100vw / 1440, 100svh / 560), 100vw / 880); }
     .landing-logo { width: calc(800 * var(--logo)); }
     .landing .menu { margin-top: calc(6 * var(--logo)); }
     .landing .menu a { font-size: calc(32 * var(--logo)); }
@@ -294,7 +327,7 @@
   /* ---------- Sandy zine: the whole zine, to flip through ----------
      Each leaf is one sheet of paper: front = right-hand page, back = left-hand page.
      Phones show one page at a time and slide across the spread. */
-  .zine { --room: calc(84svh - 90px); --book: 100%; width: min(100%, var(--book), var(--room) * 1.41); margin-left: auto; margin-right: auto; }
+  .zine { --room: max(84svh - 90px, 340px); --book: 100%; width: min(100%, var(--book), var(--room) * 1.41); margin-left: auto; margin-right: auto; }
   .zine-stage { position: relative; margin: 14px auto 0; width: 100%; aspect-ratio: 2256 / 1600; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y pinch-zoom; }
   .zine-stage:focus-visible { outline: 3px solid #000; outline-offset: 6px; }
   .zine-book { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transition: transform .8s ease-in-out; }
@@ -376,7 +409,7 @@
     <a class="case" href="#case-oatly"><img src="assets/oatly.jpg" alt=""><span>Oatly</span></a>
     <a class="case" href="#case-sandy-zine"><img src="assets/sandy.jpg" alt=""><span>Sandy Zine vol.1</span></a>
     <a class="case" href="#case-matratt"><img src="assets/matratt.jpg" alt=""><span>Räddningsmissionen MatRätt</span></a>
-    <a class="case case--shadow" href="#case-early-bird"><img src="assets/earlybird.jpg" alt=""><span>Early Bird</span></a>
+    <a class="case" href="#case-early-bird"><img src="assets/earlybird.jpg" alt=""><span>Early Bird</span></a>
   </div>
 </section>
 
@@ -388,6 +421,8 @@
     <div class="strip" role="region" aria-labelledby="ph-personal">
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-0602v2.jpg" width="825" height="1100" alt="Svartvit studiobild av en person som böjer sig framåt i vit kjol"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-9120pt3rambrus.jpg" width="880" height="1100" alt="Person som ligger på en köksbänk i grönt ljus"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-9539brus.jpg" width="880" height="1100" alt="Sittande person med änglavingar mot turkos vägg"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-dsc8273.jpg" width="1956" height="1100" alt="Person som står i en sjö framför berg"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-portfolio.jpg" width="880" height="1100" alt="Närporträtt av en person som ligger ner, i sepia"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-9551.jpg" width="825" height="1100" alt="Person som står i mörkt vatten om natten"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-00012.jpg" width="883" height="1100" alt="Porträtt av en tatuerad person mot blå bakgrund"></button>
@@ -396,12 +431,12 @@
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-0849maya-3-33.jpg" width="1954" height="1100" alt="Tre hästar som går längs en strand i skymning"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-5005.jpg" width="733" height="1100" alt="Person i grön regnjacka mot grön bakgrund"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-94141-1.jpg" width="825" height="1100" alt="Person i rosa bikinitopp som dricker ur ett glas, blixtfoto"></button>
-      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-9539brus.jpg" width="880" height="1100" alt="Sittande person med änglavingar mot turkos vägg"></button>
-      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-dsc8273.jpg" width="1956" height="1100" alt="Person som står i en sjö framför berg"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-melissa-20250915-0013.jpg" width="814" height="1100" alt="Rygg och höft i varmt ljus med mjuka skuggor"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-dsc01113.jpg" width="1504" height="1100" alt="Tre personer i bikini på en solig strand, en i solglasögon framför kameran"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/personal-img-6034.jpg" width="799" height="1100" alt="Tatuerad person i vitt linne med armarna över huvudet mot mörkblå bakgrund"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
   <h2 class="ruled">Commissioned Work</h2>
   <h3 id="ph-sst">SST fashion show backstage photography</h3>
@@ -418,8 +453,8 @@
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-1479cajsa-5.jpg" width="733" height="1100" alt="Närbild på en mörk, raggig kjol"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/sst-img-1492izabel-2.jpg" width="880" height="1100" alt="Ljusblå strumpor och vita skor med fransar"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
   <h3 id="ph-stadsmission">Stockholms stadsmission campaign</h3>
   <div class="strip-wrap row-stads">
@@ -436,8 +471,8 @@
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-img-9525.jpg" width="880" height="1100" alt="Person i brun tröja och randig halsduk"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/stadsmission-r1-08127-0020.jpg" width="786" height="1100" alt="Person i trappa med ett ljusrosa plagg i famnen"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
   <h3 id="ph-monki">Monki campaign</h3>
   <div class="strip-wrap row-monki">
@@ -449,22 +484,24 @@
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/monki-img-3436.jpg" width="880" height="1100" alt="Leende person i beige munkjacka med uppdragen huva"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/monki-img-3769.jpg" width="880" height="1100" alt="Närporträtt av en person i randig mössa och grön jacka"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
   <h3 id="ph-artists">Artists pressphotos and album covers</h3>
   <div class="strip-wrap row-artists">
     <div class="strip" role="region" aria-labelledby="ph-artists">
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-0545.jpg" width="733" height="1100" alt="Artist på huk i varmt, brunt ljus"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-9831ram2.jpg" width="885" height="1100" alt="Artist på huk i röd träningsjacka"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-3751v2.jpg" width="1100" height="1100" alt="Person i svart dunjacka som håller en kanin på en bro"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-pdf-1.jpg" width="784" height="1177" alt="Artist som böjer sig bakåt mot en gul vägg"></button>
+      <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-8375.jpg" width="1100" height="1100" alt="Närbild av en person som äter omelett med gaffel"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-7855retusch.jpg" width="1832" height="1100" alt="Artist på huk i lång svart kappa mot blågrå fond"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-3390.jpg" width="818" height="1100" alt="Porträtt av en artist mot mörkröd bakgrund"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-5368edit.jpg" width="1100" height="1100" alt="Skivomslag: porträtt med röd spraytext"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/artists-img-9175.jpg" width="904" height="1100" alt="Artist i jeansjacka på en gata med suddiga förbipasserande"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
   <h3 id="ph-kingsize">Kingsize way out west</h3>
   <div class="strip-wrap row-kingsize">
@@ -478,8 +515,8 @@
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2593.jpg" width="825" height="1100" alt="Artist på en hög scen i strålkastarljus, svartvitt"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/kingsize-img-2668.jpg" width="880" height="1100" alt="Leende artist i stickad tröja, svartvitt"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
   <h3 id="ph-shelta">Shelta Reebok</h3>
   <div class="strip-wrap row-shelta">
@@ -490,8 +527,8 @@
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/shelta-img-0335.jpg" width="880" height="1100" alt="Ben i vita strumpbyxor och Reebokskor vid en trottoarkant"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/shelta-img-0780-2.jpg" width="1540" height="1100" alt="Vita Reebokskor bredvid en utspilld rosa milkshake"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
   <h3 id="ph-junkyard">Junkyard campaign</h3>
   <div class="strip-wrap row-junkyard">
@@ -501,8 +538,8 @@
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/junkyard-img-6557.jpg" width="825" height="1100" alt="Närbild på vita jeans och en jordgubbstatuering på magen"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/photography/junkyard-img-0690.jpg" width="788" height="1100" alt="Person i randig tröja sitter med en skateboard i knät"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
 </section>
 
@@ -513,9 +550,9 @@
   <div class="zine zine--left" role="region" aria-labelledby="ds-zine">
     <div class="zine-stage" tabindex="0" role="group" aria-label="Sandy zine vol. 1. Bläddra med piltangenterna."><div class="zine-book"></div></div>
     <div class="zine-bar">
-      <button type="button" class="zine-prev" aria-label="Föregående sida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="zine-prev" aria-label="Föregående sida"><span class="arrow" aria-hidden="true"></span></button>
       <span class="zine-count" aria-live="polite"></span>
-      <button type="button" class="zine-next" aria-label="Nästa sida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+      <button type="button" class="zine-next" aria-label="Nästa sida"><span class="arrow" aria-hidden="true"></span></button>
       <button type="button" class="zine-full" hidden>Helskärm</button>
     </div>
   </div>
@@ -531,8 +568,8 @@
       <button type="button" class="shot shot--line"><img loading="lazy" draggable="false" src="assets/design/merch-logo-4.jpg" width="824" height="1100" alt="Sandylogga med stjärnor runt"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/merch-logo-4-photo.jpg" width="824" height="1100" alt="Svartvitt foto av en person i t-shirt med Sandys stjärnlogga"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
   <h2 id="ds-posters">Posters</h2>
   <div class="strip-wrap">
@@ -543,8 +580,8 @@
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/poster-sofijah.jpg" width="770" height="1100" alt="Affisch för Sofijah, blåtonat foto av en person"></button>
       <button type="button" class="shot"><img loading="lazy" draggable="false" src="assets/design/poster-milky-rush.jpg" width="778" height="1100" alt="Affisch för Milky Rush, mjölkflaska mot röd bakgrund"></button>
     </div>
-    <button type="button" class="strip-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="strip-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button type="button" class="strip-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
+    <button type="button" class="strip-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
   </div>
 </section>
 
@@ -658,9 +695,9 @@
     <h2 id="zine-title">Bläddra i zinet</h2>
     <div class="zine-stage" tabindex="0" role="group" aria-label="Sandy zine vol. 1. Bläddra med piltangenterna."><div class="zine-book"></div></div>
     <div class="zine-bar">
-      <button type="button" class="zine-prev" aria-label="Föregående sida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="zine-prev" aria-label="Föregående sida"><span class="arrow" aria-hidden="true"></span></button>
       <span class="zine-count" aria-live="polite"></span>
-      <button type="button" class="zine-next" aria-label="Nästa sida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+      <button type="button" class="zine-next" aria-label="Nästa sida"><span class="arrow" aria-hidden="true"></span></button>
       <button type="button" class="zine-full" hidden>Helskärm</button>
     </div>
   </section>
@@ -683,9 +720,9 @@
 <dialog class="viewer" id="viewer" aria-label="Förstorad bild">
   <img alt="">
   <button type="button" class="viewer-close" aria-label="Stäng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <button type="button" class="viewer-prev" aria-label="Föregående bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="viewer-prev" aria-label="Föregående bild"><span class="arrow" aria-hidden="true"></span></button>
   <span class="viewer-count" aria-live="polite"></span>
-  <button type="button" class="viewer-next" aria-label="Nästa bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  <button type="button" class="viewer-next" aria-label="Nästa bild"><span class="arrow" aria-hidden="true"></span></button>
 </dialog>
 
 <script>
@@ -764,7 +801,7 @@
     const viewer = document.getElementById('viewer');
     const big = viewer.querySelector('img');
     const count = viewer.querySelector('.viewer-count');
-    let set = [], at = 0, opener = null;
+    let set = [], at = 0, opener = null, rowAt = 0;
 
     const largeOf = img => img.getAttribute('src').replace(/[^/]+$/, 'large/$&');
     function display(i) {
@@ -781,12 +818,14 @@
     }
     function open(imgs, i, button) {
       set = imgs; opener = button;
+      rowAt = button.parentElement.scrollLeft;
       display(i);
       viewer.showModal();
       document.documentElement.style.overflow = 'hidden';
     }
     viewer.addEventListener('close', () => {
       document.documentElement.style.overflow = '';
+      if (opener) opener.parentElement.scrollLeft = rowAt; // hiding the scrollbar can nudge a row that is at its end
       if (opener) opener.focus({ preventScroll: true });
     });
     viewer.querySelector('.viewer-prev').addEventListener('click', () => display(at - 1));
@@ -836,8 +875,28 @@
         prev.hidden = fits || strip.scrollLeft < 2;
         next.hidden = fits || strip.scrollLeft > max - 2;
       };
-      strip.addEventListener('scroll', ends, { passive: true });
-      new ResizeObserver(ends).observe(strip);
+      // Zooming or resizing changes the photos' width: stay on the same photo
+      let width = strip.clientWidth, photo = 0, part = 0, atEnd = false;
+      const startOf = shot => shot.offsetLeft - shots[0].offsetLeft;
+      strip.addEventListener('scroll', () => {
+        ends();
+        if (strip.clientWidth !== width) return;
+        const x = strip.scrollLeft;
+        photo = Math.max(0, shots.findLastIndex(shot => startOf(shot) <= x + 2));
+        part = Math.max(0, x - startOf(shots[photo])) / shots[photo].offsetWidth;
+        atEnd = x > 2 && x > strip.scrollWidth - strip.clientWidth - 2;
+      }, { passive: true });
+      new ResizeObserver(() => {
+        if (strip.clientWidth !== width) {
+          if (!strip.clientWidth) photo = part = 0, atEnd = false; // the page was left
+          else if (width) {
+            goal = null;
+            strip.scrollLeft = atEnd ? strip.scrollWidth : startOf(shots[photo]) + part * shots[photo].offsetWidth;
+          }
+          width = strip.clientWidth;
+        }
+        ends();
+      }).observe(strip);
     });
   }
 
