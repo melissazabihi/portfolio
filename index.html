@@ -76,6 +76,7 @@
   .slide-2 { object-position: 50% 63.2%; }
   .slide-3 { object-position: 50% 25.3%; }
   .slide-4 { object-position: 36% 50%; }
+  .slide-5 { object-position: 51% 50%; }
   .landing-lockup { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .landing-logo { width: 92vw; height: auto; }
   .landing .menu { display: flex; gap: 5vw; margin-top: 10px; }
@@ -115,6 +116,7 @@
     .landing .menu a { font-size: calc(32 * var(--u)); }
     .landing .menu a + a { margin-left: calc(72 * var(--u)); }
     .slide-4 { object-position: 0 50%; }
+    .slide-5 { object-position: 51% 50%; }
 
     .site-header { height: calc(129 * var(--u)); padding: 0 calc(100vw * 69 / 1440) 0 calc(100vw * 57 / 1440); }
     .site-header .inner { display: flex; justify-content: space-between; align-items: flex-start; }
@@ -336,6 +338,7 @@
     .slide-2 { --keep: .5; --x: -10; --y: -716; --w: 1461; --h: 2191; }
     .slide-3 { --keep: .5; --x: 0; --y: -338; --w: 1441; --h: 1799; }
     .slide-4 { --keep: .5; --x: 0; --y: 0; --w: 1453; --h: 818; }
+    .slide-5 { --keep: .5; --x: 0; --y: -5; --w: 1440; --h: 810; }
   }
   @media (prefers-reduced-motion: reduce) {
     .slide, .slide-fade, .case img, .menu a, .logo-link { transition: none; }
@@ -385,11 +388,12 @@
 </head>
 <body class="antialiased">
 
-<!-- Landing: four photos, changing every 2 seconds -->
+<!-- Landing: five photos, changing every 2 seconds -->
 <section id="page-landing" class="page landing" tabindex="-1">
   <div class="slides">
   <img class="slide slide-1 is-active" src="assets/rot1.jpg" alt="" data-top="#a0cdd2"><i class="slide-fade" style="--top: #a0cdd2"></i>
-  <img class="slide slide-2" src="assets/rot2.jpg" alt="" data-top="#9a9681"><i class="slide-fade" style="--top: #9a9681"></i>
+  <img class="slide slide-2" src="assets/rot2.jpg" alt="" data-top="#908b74"><i class="slide-fade" style="--top: #908b74"></i>
+  <img class="slide slide-5" src="assets/rot5.jpg" alt="" data-top="#7abac8"><i class="slide-fade" style="--top: #7abac8"></i>
   <img class="slide slide-3" src="assets/rot3.jpg" alt="" data-top="#474d36"><i class="slide-fade" style="--top: #474d36"></i>
   <img class="slide slide-4" src="assets/rot4.jpg" alt="" data-top="#c2cae5"><i class="slide-fade" style="--top: #c2cae5"></i>
   </div>
