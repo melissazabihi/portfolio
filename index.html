@@ -215,6 +215,10 @@
     .row-gerilla h2 { letter-spacing: -.07em; }
     .row-gerilla h2 + p { margin-top: calc(28 * var(--c)); }
     .row-radio { grid-template-columns: calc(500 * var(--c)) calc(307 * var(--c)); align-items: center; }
+    /* Early bird: columns and line breaks as in Figma */
+    #page-case-early-bird .case-credits { max-width: 27em; font-size: max(12px, calc(14 * var(--c))); }
+    #page-case-early-bird .case-facts { grid-template-columns: calc(406 * var(--c)) calc(364 * var(--c)) calc(304 * var(--c)); gap: 0; }
+    #page-case-early-bird .case-facts section:nth-child(2) p { max-width: 19.5em; }
     /* Sandy zine, from "Case Sandy Zine Vol.1.pdf" */
     #page-case-sandy-zine { padding-top: calc(47 * var(--c)); }
     #page-case-sandy-zine h1 { font-size: calc(94 * var(--c)); }
@@ -233,6 +237,11 @@
     .case-page .kampanj + * { margin-top: calc(78 * var(--c)); }
     .case-page .manus p { font-size: max(12px, calc(14 * var(--c))); }
   }
+
+  /* Early bird films: never taller than the screen under the menu, so a whole film shows at once */
+  .case-page .films-fit { --gap-x: 20px; --menu: 150px; column-gap: var(--gap-x); justify-content: center; grid-template-columns: repeat(2, min((100% - var(--gap-x)) / 2, max(120px, (100svh - var(--menu)) * 9 / 16))); }
+  @media (min-width: 900px) { .case-page .films-fit { --gap-x: calc(59 * var(--c)); } }
+  @media (max-height: 420px) { .case-page .films-fit { --menu: 24px; } } /* the menu scrolls away here */
 
   /* ---------- Photography: rows that run off the right edge, from "Photography (2).pdf" ---------- */
   .photo-page { --c: 1px; --side: 20px; --row: 96vw; --between: 10px; padding: 32px 0 64px; overflow: hidden; }
@@ -626,7 +635,7 @@
 
 </main>
 
-<!-- Case pages. "Lorem ipsum" (Early Bird only) marks copy that still has to be pasted in from Figma. -->
+<!-- Case pages -->
 <main id="page-case-oatly" class="page case-page" tabindex="-1" hidden>
   <div>
     <h1>Not magic but it sure taste like it</h1>
@@ -649,17 +658,19 @@
 <main id="page-case-early-bird" class="page case-page" tabindex="-1" hidden>
   <div>
     <h1>Det måste varit Early bird</h1>
-    <!-- TEXT: credits --><p class="case-credits">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+    <p class="case-credits">Melissa Zabihi AD, Elisa Toivonen AD, Vera Röjnemark CW, Isabell Mattila AD<br>Min roll: AD och animatör<br>Fiktivt case</p>
     <div class="case-facts">
-      <section><h2>Brief</h2><!-- TEXT --><p>Lorem ipsum dolor sit amet, consectetur adipiscing.</p></section>
-      <section><h2>Insikt</h2><!-- TEXT --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p></section>
-      <section><h2>Lösning</h2><!-- TEXT --><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p></section>
+      <section><h2>Brief</h2><p>Få Earlybird att sticka ut på frakt marknaden</p></section>
+      <section><h2>Insikt</h2><p>Early bird är det enda företaget som bara levererar på natten.</p></section>
+      <section><h2>Lösning</h2><p>Vi etablerar uttrycket “det måste varit Early bird” som förklaring till saker som händer under natten</p></section>
     </div>
+  </div>
+  <div class="case-mid case-grid films-fit">
+    <div class="reel"><video class="reel-mockup" loop playsinline preload="none" width="1080" height="1920" poster="assets/cases/earlybird-partygirl.jpg" src="assets/cases/earlybird-partygirl.mp4"></video><button type="button" aria-label="Spela Early Bird, film 1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <div class="reel"><video class="reel-mockup" loop playsinline preload="none" width="1080" height="1920" poster="assets/cases/earlybird-cheating.jpg" src="assets/cases/earlybird-cheating.mp4"></video><button type="button" aria-label="Spela Early Bird, film 2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
   </div>
   <!-- BILD: familjen vid bordet --><div class="case-mid case-empty is-wide">Bild: familjen vid bordet</div>
   <div class="case-mid case-grid">
-    <div class="case-empty is-tall">Bild 1</div>
-    <div class="case-empty is-tall">Bild 2</div>
     <div class="case-empty is-low">Bild 3</div>
     <div class="case-empty is-low">Bild 4</div>
   </div>
